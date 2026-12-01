@@ -6,7 +6,12 @@
 <meta name="theme-color" content="#213C2C">
 <meta name="color-scheme" content="dark">
 <title>TAKE AWAY | Thai Tea & Coffee</title>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -21,13 +26,19 @@
   --glass:rgba(255,255,255,.085);
   --glass-border:rgba(255,255,255,.18);
   --ease-ios:cubic-bezier(.22,1,.36,1);
+  --brand-font:"Archivo Black",Arial,sans-serif;
 }
-*{box-sizing:border-box}
+
+*{
+  box-sizing:border-box;
+}
+
 html{
   background:var(--dark);
   scroll-behavior:smooth;
   -webkit-tap-highlight-color:transparent;
 }
+
 body{
   margin:0;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
@@ -40,7 +51,11 @@ body{
   -webkit-font-smoothing:antialiased;
   overscroll-behavior-y:contain;
 }
-button,input,select{font:inherit}
+
+button,input,select{
+  font:inherit;
+}
+
 button{
   cursor:pointer;
   border:0;
@@ -51,39 +66,64 @@ button{
     box-shadow .25s ease,
     opacity .25s ease;
 }
-button:disabled{opacity:.45;cursor:not-allowed}
-button:active{transform:scale(.965)}
+
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+button:active{
+  transform:scale(.965);
+}
+
 button:focus-visible{
   outline:2px solid var(--gold);
   outline-offset:3px;
 }
-.app{max-width:600px;margin:auto}
+
+.app{
+  max-width:600px;
+  margin:auto;
+}
+
+/* ================================
+   HEADER AND ORIGINAL LOGO
+================================ */
+
 header{
   text-align:center;
   padding:25px 16px 18px;
 }
-.logo-img{display:block;width:180px;height:180px;object-fit:contain;margin:0 auto 12px}
-.brand{
-  font-family:Georgia,serif;
-  font-size:29px;
-  letter-spacing:6px;
-  color:var(--cream);
+
+.logo-img{
+  display:block;
+  width:180px;
+  height:180px;
+  object-fit:contain;
+  margin:0 auto 12px;
 }
+
 .brand-sub{
-  font-size:10px;
-  letter-spacing:4px;
+  font-size:11px;
+  letter-spacing:3px;
   margin-top:7px;
-  opacity:.85;
+  opacity:.9;
 }
-.gold{color:var(--gold)}
+
 .tagline{
   color:var(--gold);
-  font-family:Georgia,serif;
   font-size:11px;
   letter-spacing:2px;
   margin-top:12px;
   opacity:.78;
 }
+
+.gold{
+  color:var(--gold);
+}
+
+/* LANGUAGE SELECTOR */
+
 .languages{
   display:inline-flex;
   justify-content:center;
@@ -93,23 +133,29 @@ header{
   border-radius:16px;
   background:rgba(255,255,255,.07);
   border:1px solid var(--glass-border);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
 }
+
 .languages button{
   color:var(--cream);
   background:transparent;
   border:0;
   border-radius:12px;
   padding:10px 16px;
-  font-weight:700;
+  font-family:var(--brand-font);
   font-size:12px;
 }
+
 .languages button.active{
   background:var(--cream);
   color:var(--green);
   box-shadow:0 3px 12px rgba(0,0,0,.12);
 }
+
+/* ================================
+   BELGRADE PHOTO
+   TEXT MOVED TO SKY
+================================ */
+
 .hero{
   position:relative;
   height:185px;
@@ -119,47 +165,62 @@ header{
   background:linear-gradient(120deg,#31513d,#172D21);
   box-shadow:0 12px 35px rgba(0,0,0,.18);
 }
+
 .hero img{
   width:100%;
   height:100%;
   object-fit:cover;
   object-position:center 45%;
-  filter:brightness(.78);
+  filter:brightness(.82);
 }
-.hero:after{
+
+.hero::after{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(transparent 40%,rgba(16,35,25,.9));
+  background:linear-gradient(
+    180deg,
+    rgba(16,35,25,.65) 0%,
+    rgba(16,35,25,.24) 42%,
+    rgba(16,35,25,.05) 100%
+  );
+  pointer-events:none;
 }
+
 .hero-text{
   position:absolute;
-  bottom:20px;
-  left:0;
-  right:0;
+  top:15px;
+  bottom:auto;
+  left:8px;
+  right:8px;
   text-align:center;
   z-index:1;
 }
+
 .hero-text strong{
-  font:19px Georgia,serif;
-  letter-spacing:2px;
+  display:block;
+  font-family:var(--brand-font);
+  font-size:clamp(12px,3.2vw,18px);
+  line-height:1.3;
+  letter-spacing:.1px;
+  color:var(--cream);
+  text-shadow:0 2px 12px rgba(0,0,0,.5);
 }
+
 .hero-text small{
   display:block;
-  margin-top:6px;
+  margin-top:7px;
+  font-size:10px;
+  font-weight:700;
   letter-spacing:2px;
-  color:#ffffffbb;
+  color:var(--cream);
+  text-shadow:0 2px 8px rgba(0,0,0,.5);
 }
-.welcome{padding:21px 17px 7px}
-.welcome h2{
-  font:25px Georgia,serif;
-  margin:0 0 7px;
-}
-.welcome p{
-  font-size:12px;
-  color:var(--muted);
-  margin:0;
-}
+
+/* ================================
+   CATEGORIES
+================================ */
+
 .categories{
   position:sticky;
   top:0;
@@ -168,51 +229,68 @@ header{
   grid-template-columns:repeat(3,1fr);
   gap:6px;
   padding:12px;
+  margin-top:13px;
   background:rgba(23,45,33,.88);
   backdrop-filter:blur(24px);
   -webkit-backdrop-filter:blur(24px);
 }
+
 .category{
   padding:13px 5px;
   border-radius:15px;
   background:rgba(255,255,255,.09);
   color:var(--cream);
   border:1px solid var(--glass-border);
-  font-weight:800;
-  font-size:12px;
+  font-family:var(--brand-font);
+  font-size:11px;
 }
+
 .category.active{
   background:var(--cream);
   color:var(--green);
   box-shadow:0 5px 18px rgba(0,0,0,.12);
 }
+
 .section-title{
   display:flex;
   align-items:center;
   gap:12px;
   padding:15px 14px 18px;
 }
+
 .section-title span{
-  font:23px Georgia,serif;
-  letter-spacing:3px;
+  font-family:var(--brand-font);
+  font-size:21px;
+  letter-spacing:1px;
 }
-.section-title:after{
+
+.section-title::after{
   content:"";
   height:1px;
   flex:1;
   background:var(--gold);
   opacity:.65;
 }
+
+/* ================================
+   PRODUCT CARDS
+================================ */
+
 .grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:11px;
   padding:0 12px 18px;
 }
+
 .card{
   position:relative;
   overflow:hidden;
-  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));
+  background:linear-gradient(
+    145deg,
+    rgba(255,255,255,.13),
+    rgba(255,255,255,.045)
+  );
   border:1px solid var(--glass-border);
   border-radius:25px;
   padding:14px 10px 11px;
@@ -220,11 +298,13 @@ header{
   box-shadow:
     0 10px 30px rgba(0,0,0,.12),
     inset 0 1px 0 rgba(255,255,255,.08);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
   transition:transform .3s var(--ease-ios),box-shadow .3s ease;
 }
-.card:active{transform:scale(.985)}
+
+.card:active{
+  transform:scale(.985);
+}
+
 .card .tag{
   position:absolute;
   top:9px;
@@ -236,35 +316,45 @@ header{
   font-size:8px;
   font-weight:900;
 }
+
 .card h3{
-  font:16px/1.2 Georgia,serif;
+  font-family:var(--brand-font);
+  font-size:13px;
+  line-height:1.35;
   min-height:38px;
   margin:8px 0 5px;
   color:var(--cream);
 }
+
 .card p{
   color:var(--muted);
   font-size:10px;
   min-height:29px;
   margin:0;
 }
+
 .price{
-  font:21px Georgia,serif;
+  font-family:var(--brand-font);
+  font-size:18px;
   margin:9px 0;
   color:var(--cream);
 }
+
 .add{
   width:100%;
   padding:13px 5px;
   border-radius:15px;
   background:var(--cream);
   color:var(--green);
-  font-size:12px;
-  font-weight:900;
+  font-family:var(--brand-font);
+  font-size:11px;
   box-shadow:0 5px 15px rgba(0,0,0,.1);
 }
 
-/* ORIGINAL DRINK ILLUSTRATIONS — PRESERVED */
+/* ================================
+   ORIGINAL DRINK ILLUSTRATIONS
+================================ */
+
 .drink{
   height:123px;
   display:flex;
@@ -273,7 +363,11 @@ header{
   padding-bottom:7px;
   transition:transform .35s var(--ease-ios);
 }
-.card:active .drink{transform:scale(1.035)}
+
+.card:active .drink{
+  transform:scale(1.035);
+}
+
 .cup{
   position:relative;
   width:78px;
@@ -282,10 +376,13 @@ header{
   border-top:5px solid #ffffffdc;
   border-radius:7px 7px 20px 20px;
   background:#ffffff18;
-  box-shadow:inset 5px 0 8px #ffffff40,0 14px 18px #0005;
+  box-shadow:
+    inset 5px 0 8px #ffffff40,
+    0 14px 18px #0005;
   overflow:visible;
 }
-.cup:after{
+
+.cup::after{
   content:"";
   position:absolute;
   left:8px;
@@ -296,6 +393,7 @@ header{
   background:#ffffff40;
   filter:blur(2px);
 }
+
 .liquid{
   position:absolute;
   left:3px;
@@ -305,21 +403,68 @@ header{
   border-radius:3px 3px 15px 15px;
   background:linear-gradient(#fff0d6 0 25%,#e77823 25%);
 }
-.cup.green .liquid{background:linear-gradient(#fff0d6 0 25%,#75933f 25%)}
-.cup.espresso{width:60px;height:65px}
-.cup.espresso .liquid{background:linear-gradient(#b7804d 0 18%,#4a2416 18% 100%)}
-.cup.americano .liquid{background:linear-gradient(#9e6c45,#3a2115 35%,#1c100a)}
-.cup.cappuccino .liquid{background:linear-gradient(#fff8ed 0 30%,#d4ae83 30% 52%,#542a1b 80%)}
-.cup.latte .liquid{background:linear-gradient(#fff4df 0 18%,#e8caa6 18% 52%,#75432a)}
-.cup.flatwhite .liquid{background:linear-gradient(#f7e9d7 0 18%,#c18b5c 18% 45%,#542c1c)}
-.cup.americanocream .liquid{background:linear-gradient(#fff0d9 0 30%,#d7ad85 30% 38%,#32180f 38%)}
-.cup.tonic .liquid{background:linear-gradient(#432015 0 35%,#d8b05c 35% 52%,#e6dfc8 52%)}
-.cup.bumble .liquid{background:linear-gradient(#482116 0 43%,#ed921e 43%)}
-.cup.strawberrymatcha .liquid{background:linear-gradient(#6d9244 0 32%,#f2e8d7 32% 60%,#d95b79 60%)}
-.cup.matchalatte .liquid{background:linear-gradient(#719747 0 33%,#f0e8d9 33%)}
-.cup.dirtymatcha .liquid{background:linear-gradient(#4c291c 0 28%,#719847 28% 56%,#f1e7d5 56%)}
-.cup.pumpkinlatte .liquid{background:linear-gradient(#f8ead8 0 20%,#b67a46 20% 42%,#f39835 42% 73%,#f3dec2 73%)}
-.cup.kuvanovino .liquid{background:linear-gradient(#9b3337,#661d25)}
+
+.cup.green .liquid{
+  background:linear-gradient(#fff0d6 0 25%,#75933f 25%);
+}
+
+.cup.espresso{
+  width:60px;
+  height:65px;
+}
+
+.cup.espresso .liquid{
+  background:linear-gradient(#b7804d 0 18%,#4a2416 18% 100%);
+}
+
+.cup.americano .liquid{
+  background:linear-gradient(#9e6c45,#3a2115 35%,#1c100a);
+}
+
+.cup.cappuccino .liquid{
+  background:linear-gradient(#fff8ed 0 30%,#d4ae83 30% 52%,#542a1b 80%);
+}
+
+.cup.latte .liquid{
+  background:linear-gradient(#fff4df 0 18%,#e8caa6 18% 52%,#75432a);
+}
+
+.cup.flatwhite .liquid{
+  background:linear-gradient(#f7e9d7 0 18%,#c18b5c 18% 45%,#542c1c);
+}
+
+.cup.americanocream .liquid{
+  background:linear-gradient(#fff0d9 0 30%,#d7ad85 30% 38%,#32180f 38%);
+}
+
+.cup.tonic .liquid{
+  background:linear-gradient(#432015 0 35%,#d8b05c 35% 52%,#e6dfc8 52%);
+}
+
+.cup.bumble .liquid{
+  background:linear-gradient(#482116 0 43%,#ed921e 43%);
+}
+
+.cup.strawberrymatcha .liquid{
+  background:linear-gradient(#6d9244 0 32%,#f2e8d7 32% 60%,#d95b79 60%);
+}
+
+.cup.matchalatte .liquid{
+  background:linear-gradient(#719747 0 33%,#f0e8d9 33%);
+}
+
+.cup.dirtymatcha .liquid{
+  background:linear-gradient(#4c291c 0 28%,#719847 28% 56%,#f1e7d5 56%);
+}
+
+.cup.pumpkinlatte .liquid{
+  background:linear-gradient(#f8ead8 0 20%,#b67a46 20% 42%,#f39835 42% 73%,#f3dec2 73%);
+}
+
+.cup.kuvanovino .liquid{
+  background:linear-gradient(#9b3337,#661d25);
+}
+
 .orange{
   position:absolute;
   z-index:3;
@@ -333,19 +478,36 @@ header{
   box-shadow:inset 0 0 0 2px #e9c58c;
 }
 
-/* PANELS AND CART */
+/* ================================
+   PANELS AND CART
+================================ */
+
 .panel{
   margin:12px;
   padding:19px 16px;
   border-radius:25px;
   border:1px solid var(--glass-border);
-  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  background:linear-gradient(
+    145deg,
+    rgba(255,255,255,.12),
+    rgba(255,255,255,.04)
+  );
   box-shadow:0 12px 35px rgba(0,0,0,.1);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
 }
-.panel h2{font:23px Georgia,serif;margin:0 0 15px}
-.panel p{color:var(--muted);font-size:12px;line-height:1.6}
+
+.panel h2{
+  font-family:var(--brand-font);
+  font-size:20px;
+  line-height:1.3;
+  margin:0 0 15px;
+}
+
+.panel p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
 .cart-line{
   display:flex;
   gap:8px;
@@ -354,15 +516,29 @@ header{
   border-bottom:1px solid var(--line);
   padding:15px 0;
 }
-.cart-info{flex:1;min-width:0}
-.cart-info strong{font-size:13px}
+
+.cart-info{
+  flex:1;
+  min-width:0;
+}
+
+.cart-info strong{
+  font-size:13px;
+}
+
 .cart-info small{
   display:block;
   color:var(--muted);
   margin-top:5px;
   font-size:10px;
 }
-.quantity{display:flex;align-items:center;gap:8px}
+
+.quantity{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
 .quantity button{
   background:rgba(255,255,255,.13);
   color:var(--cream);
@@ -371,20 +547,30 @@ header{
   height:33px;
   font-size:19px;
 }
-.cart-cost{min-width:65px;text-align:right;font-size:12px;font-weight:800}
+
+.cart-cost{
+  min-width:65px;
+  text-align:right;
+  font-size:12px;
+  font-weight:800;
+}
+
 .total{
   display:flex;
   justify-content:space-between;
   align-items:center;
   padding-top:17px;
-  font:21px Georgia,serif;
+  font-size:19px;
+  font-weight:700;
 }
+
 .options{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:8px;
   margin:12px 0;
 }
+
 .option{
   background:rgba(255,255,255,.08);
   color:var(--cream);
@@ -394,7 +580,12 @@ header{
   font-size:12px;
   font-weight:800;
 }
-.option.active{background:var(--cream);color:var(--green)}
+
+.option.active{
+  background:var(--cream);
+  color:var(--green);
+}
+
 .field{
   width:100%;
   background:#FFFDF8;
@@ -404,16 +595,18 @@ header{
   padding:16px;
   margin:7px 0 12px;
 }
+
 .primary{
   width:100%;
   background:var(--cream);
   color:var(--green);
   padding:17px;
   border-radius:17px;
-  font-weight:900;
-  font-size:14px;
+  font-family:var(--brand-font);
+  font-size:12px;
   box-shadow:0 8px 22px rgba(0,0,0,.13);
 }
+
 .secondary{
   background:#ffffff20;
   color:var(--cream);
@@ -422,10 +615,24 @@ header{
   padding:12px 16px;
   font-weight:800;
 }
-.note{font-size:11px;color:var(--muted);line-height:1.6}
-.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 
-/* FLOATING CART SHORTCUT */
+.note{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.empty{
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* ================================
+   FLOATING CART
+================================ */
+
 .floating-cart{
   display:none;
   position:fixed;
@@ -446,10 +653,23 @@ header{
   font-weight:900;
   font-size:13px;
 }
-.floating-cart.show{display:flex}
-.floating-cart small{display:block;font-size:10px;opacity:.7;margin-top:3px}
 
-/* FLOATING NAVIGATION */
+.floating-cart.show{
+  display:flex;
+}
+
+.floating-cart small{
+  display:block;
+  font-size:10px;
+  opacity:.7;
+  margin-top:3px;
+}
+
+/* ================================
+   PREMIUM LIQUID GLASS
+   BOTTOM NAVIGATION ONLY
+================================ */
+
 .bottom-nav{
   position:fixed;
   bottom:calc(10px + env(safe-area-inset-bottom));
@@ -459,45 +679,165 @@ header{
   width:auto;
   max-width:576px;
   margin:auto;
-  background:rgba(31,55,40,.88);
-  backdrop-filter:blur(30px) saturate(160%);
-  -webkit-backdrop-filter:blur(30px) saturate(160%);
-  border:1px solid rgba(248,233,201,.22);
-  border-radius:25px;
+
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  padding:9px 6px;
-  box-shadow:0 12px 35px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.1);
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+  padding:9px 7px;
+
+  border-radius:30px;
+  overflow:hidden;
+  isolation:isolate;
+
+  background:linear-gradient(
+    145deg,
+    rgba(248,233,201,.14) 0%,
+    rgba(33,60,44,.78) 38%,
+    rgba(23,45,33,.84) 75%,
+    rgba(248,233,201,.09) 100%
+  );
+
+  backdrop-filter:blur(32px) saturate(190%);
+  -webkit-backdrop-filter:blur(32px) saturate(190%);
+
+  border:1px solid rgba(248,233,201,.38);
+
+  box-shadow:
+    0 15px 45px rgba(0,0,0,.30),
+    inset 0 1px 0 rgba(255,255,255,.35),
+    inset 0 -1px 0 rgba(255,255,255,.08);
 }
+
+.bottom-nav::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:8%;
+  width:84%;
+  height:1px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.72),
+    transparent
+  );
+  pointer-events:none;
+}
+
+.bottom-nav::after{
+  content:"";
+  position:absolute;
+  top:-45%;
+  left:-20%;
+  width:65%;
+  height:110%;
+  background:radial-gradient(
+    ellipse,
+    rgba(248,233,201,.10),
+    transparent 70%
+  );
+  pointer-events:none;
+}
+
 .bottom-nav button{
-  background:none;
-  color:rgba(248,233,201,.55);
+  position:relative;
+  z-index:1;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+
+  min-width:0;
+  min-height:64px;
   padding:9px 2px;
-  font-size:10px;
-  font-weight:800;
-  border-radius:17px;
+
+  border-radius:22px;
+  border:1px solid transparent;
+  background:transparent;
+  color:rgba(248,233,201,.64);
+
+  transition:
+    transform .25s var(--ease-ios),
+    background .3s ease,
+    box-shadow .3s ease,
+    color .25s ease;
 }
-.bottom-nav button span{
-  display:block;
-  font-size:22px;
-  margin-bottom:4px;
-  transition:transform .3s var(--ease-ios);
-}
+
 .bottom-nav button.active{
   color:var(--cream);
-  background:rgba(248,233,201,.12);
-}
-.bottom-nav button.active span{transform:translateY(-2px) scale(1.08)}
-.view{display:none}
-.view.active{display:block}
 
-/* REWARDS */
+  background:linear-gradient(
+    150deg,
+    rgba(248,233,201,.25),
+    rgba(248,233,201,.08)
+  );
+
+  border-color:rgba(248,233,201,.27);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.32),
+    inset 0 -1px 0 rgba(248,233,201,.07),
+    0 5px 18px rgba(0,0,0,.13);
+}
+
+.bottom-nav button:active{
+  transform:scale(.94);
+}
+
+.bottom-nav button .nav-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:30px;
+  height:30px;
+  margin:0;
+}
+
+.bottom-nav button svg{
+  width:26px;
+  height:26px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:transform .3s var(--ease-ios);
+}
+
+.bottom-nav button.active svg{
+  transform:translateY(-1px) scale(1.05);
+  filter:drop-shadow(0 0 5px rgba(248,233,201,.2));
+}
+
+.bottom-nav b{
+  font-family:var(--brand-font);
+  font-size:9px;
+  line-height:1.2;
+  letter-spacing:0;
+  white-space:nowrap;
+}
+
+/* ================================
+   VIEWS AND REWARDS
+================================ */
+
+.view{
+  display:none;
+}
+
+.view.active{
+  display:block;
+}
+
 .reward-stamps{
   display:grid;
   grid-template-columns:repeat(5,1fr);
   gap:10px;
   margin:22px 0;
 }
+
 .stamp{
   aspect-ratio:1;
   border:1px dashed var(--cream);
@@ -508,13 +848,39 @@ header{
   color:var(--cream);
   transition:transform .3s var(--ease-ios),background .3s ease;
 }
-.stamp.filled{background:var(--cream);color:var(--green)}
-.order-card{padding:14px 0;border-bottom:1px solid var(--line)}
-.order-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.status{font-size:10px;border-radius:8px;padding:7px;background:#ffffff25}
-.order-card small{color:var(--muted)}
 
-/* PRODUCT BOTTOM SHEET */
+.stamp.filled{
+  background:var(--cream);
+  color:var(--green);
+}
+
+.order-card{
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.order-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+
+.status{
+  font-size:10px;
+  border-radius:8px;
+  padding:7px;
+  background:#ffffff25;
+}
+
+.order-card small{
+  color:var(--muted);
+}
+
+/* ================================
+   PRODUCT MODAL
+================================ */
+
 .modal{
   display:none;
   position:fixed;
@@ -526,7 +892,11 @@ header{
   align-items:flex-end;
   justify-content:center;
 }
-.modal.show{display:flex}
+
+.modal.show{
+  display:flex;
+}
+
 .modal-box{
   width:100%;
   max-width:600px;
@@ -538,13 +908,34 @@ header{
   border:1px solid var(--glass-border);
   box-shadow:0 -15px 55px rgba(0,0,0,.25);
 }
-.modal.show .modal-box{animation:iosSheet .42s var(--ease-ios)}
-@keyframes iosSheet{
-  from{transform:translateY(100%);opacity:.7}
-  to{transform:translateY(0);opacity:1}
+
+.modal.show .modal-box{
+  animation:iosSheet .42s var(--ease-ios);
 }
-.modal-head{display:flex;justify-content:space-between;align-items:center}
-.modal-head h2{font:25px Georgia,serif;margin:0}
+
+@keyframes iosSheet{
+  from{
+    transform:translateY(100%);
+    opacity:.7;
+  }
+  to{
+    transform:translateY(0);
+    opacity:1;
+  }
+}
+
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.modal-head h2{
+  font-family:var(--brand-font);
+  font-size:20px;
+  margin:0;
+}
+
 .close{
   background:rgba(255,255,255,.12);
   color:var(--cream);
@@ -553,8 +944,21 @@ header{
   height:35px;
   font-size:20px;
 }
-.modal-price{font:23px Georgia,serif;color:var(--gold);margin:12px 0}
-.label{font-size:12px;color:var(--gold);font-weight:800;margin-top:18px}
+
+.modal-price{
+  font-family:var(--brand-font);
+  font-size:21px;
+  color:var(--gold);
+  margin:12px 0;
+}
+
+.label{
+  font-size:12px;
+  color:var(--gold);
+  font-weight:800;
+  margin-top:18px;
+}
+
 .toggle-row{
   display:flex;
   align-items:center;
@@ -563,7 +967,13 @@ header{
   border-bottom:1px solid var(--line);
   font-size:13px;
 }
-.toggle-row input{width:19px;height:19px;accent-color:var(--gold)}
+
+.toggle-row input{
+  width:19px;
+  height:19px;
+  accent-color:var(--gold);
+}
+
 .message{
   margin:12px;
   padding:14px;
@@ -571,16 +981,25 @@ header{
   display:none;
   font-size:12px;
 }
+
 .message.show{
   display:block;
   background:#fff0d8;
   color:#503414;
   animation:messageAppear .3s ease;
 }
+
 @keyframes messageAppear{
-  from{opacity:0;transform:translateY(10px)}
-  to{opacity:1;transform:translateY(0)}
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
 }
+
 footer{
   text-align:center;
   padding:25px 15px;
@@ -588,7 +1007,31 @@ footer{
   font-size:10px;
   line-height:1.9;
 }
-footer strong{color:var(--gold)}
+
+footer strong{
+  color:var(--gold);
+}
+
+@media(max-width:360px){
+  .bottom-nav{
+    left:8px;
+    right:8px;
+    padding:7px 4px;
+  }
+
+  .bottom-nav b{
+    font-size:8px;
+  }
+
+  .category{
+    font-size:9px;
+  }
+
+  .hero-text strong{
+    font-size:12px;
+  }
+}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
     animation-duration:.01ms!important;
@@ -597,134 +1040,21 @@ footer strong{color:var(--gold)}
   }
 }
 </style>
-/* =====================================
-   TAKE AWAY — PREMIUM LIQUID GLASS NAV
-   ===================================== */
-
-/* Bottom navigation container */
-.bottom-nav,
-.bottom-bar,
-.tab-bar,
-nav.bottom {
-    background: linear-gradient(
-        135deg,
-        rgba(248, 231, 197, 0.16),
-        rgba(32, 59, 43, 0.65) 45%,
-        rgba(248, 231, 197, 0.10)
-    ) !important;
-
-    backdrop-filter: blur(28px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-
-    border: 1px solid rgba(248, 231, 197, 0.28) !important;
-
-    border-radius: 30px !important;
-
-    box-shadow:
-        0 12px 40px rgba(0, 0, 0, 0.25),
-        inset 0 1px 0 rgba(255, 255, 255, 0.30),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
-
-    overflow: hidden;
-    isolation: isolate;
-}
-
-/* Premium glass reflection */
-.bottom-nav::before,
-.bottom-bar::before,
-.tab-bar::before,
-nav.bottom::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 10%;
-    width: 80%;
-    height: 1px;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.65),
-        transparent
-    );
-
-    pointer-events: none;
-}
-
-/* Navigation buttons */
-.bottom-nav button,
-.bottom-bar button,
-.tab-bar button,
-nav.bottom button {
-    border-radius: 22px !important;
-    transition:
-        background 0.25s ease,
-        transform 0.2s ease,
-        box-shadow 0.25s ease;
-}
-
-/* Active navigation button */
-.bottom-nav button.active,
-.bottom-bar button.active,
-.tab-bar button.active,
-nav.bottom button.active {
-    background: linear-gradient(
-        145deg,
-        rgba(248, 231, 197, 0.22),
-        rgba(248, 231, 197, 0.08)
-    ) !important;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.25),
-        0 4px 18px rgba(0, 0, 0, 0.12) !important;
-
-    border: 1px solid rgba(248, 231, 197, 0.20) !important;
-}
-
-/* Touch animation */
-.bottom-nav button:active,
-.bottom-bar button:active,
-.tab-bar button:active,
-nav.bottom button:active {
-    transform: scale(0.94);
-}
-
-/* Keep cream-colored icons and labels */
-.bottom-nav,
-.bottom-bar,
-.tab-bar,
-nav.bottom {
-    color: #F8E7C5;
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-    .bottom-nav button,
-    .bottom-bar button,
-    .tab-bar button,
-    nav.bottom button {
-        transition: none;
-    }
-}/* TAKE AWAY — BRAND TYPOGRAPHY */
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
-
-body,
-button,
-input,
-select,
-textarea,
-h1, h2, h3, h4,
-.nav-label,
-.category-title {
-    font-family: 'Archivo Black', sans-serif !important;
-}</head>
+</head>
 
 <body>
+
 <div class="app">
 
 <header>
- <img class="logo-img" src="/static/logo.png?v=20261201" alt="TAKE AWAY Logo">
+  <img
+    class="logo-img"
+    src="/static/logo.png?v=20261201"
+    alt="TAKE AWAY Logo"
+  >
+
   <div class="brand-sub">THAI TEA & COFFEE</div>
+
   <div class="tagline">A LITTLE MOMENT OF HAPPINESS</div>
 
   <div class="languages">
@@ -734,52 +1064,76 @@ h1, h2, h3, h4,
   </div>
 </header>
 
+<!-- BELGRADE HERO -->
+
 <section class="hero">
   <img src="/static/belgrade.png" alt="Belgrade">
+
   <div class="hero-text">
     <strong>MADE WITH LOVE IN BELGRADE</strong>
     <small>SAVSKI TRG 1A</small>
   </div>
 </section>
 
+<!-- MENU -->
+
 <div id="menuView" class="view active">
-  <div class="welcome">
-    <h2 id="welcome">Welcome to TAKE AWAY</h2>
-    <p id="welcomeSub">Discover your new favorite drink.</p>
-  </div>
 
   <div class="categories">
-    <button class="category active" id="cat-tea" onclick="showCategory('tea')">THAI TEA</button>
-    <button class="category" id="cat-coffee" onclick="showCategory('coffee')">COFFEE</button>
-    <button class="category" id="cat-special" onclick="showCategory('special')">SPECIALS</button>
+    <button class="category active" id="cat-tea" onclick="showCategory('tea')">
+      THAI TEA
+    </button>
+
+    <button class="category" id="cat-coffee" onclick="showCategory('coffee')">
+      COFFEE
+    </button>
+
+    <button class="category" id="cat-special" onclick="showCategory('special')">
+      SPECIALS
+    </button>
   </div>
 
-  <div class="section-title"><span id="categoryTitle">THAI TEA</span></div>
+  <div class="section-title">
+    <span id="categoryTitle">THAI TEA</span>
+  </div>
+
   <div id="products" class="grid"></div>
 
   <div id="cartPanel" class="panel">
     <h2 id="cartHeading">Your Order</h2>
+
     <div id="cartItems"></div>
 
     <div id="cartTotal" class="total" style="display:none">
-      <span>Total</span><strong id="totalValue">0 RSD</strong>
+      <span>Total</span>
+      <strong id="totalValue">0 RSD</strong>
     </div>
   </div>
 
   <div class="panel" id="checkoutPanel">
     <h2 id="pickupHeading">Pickup Time</h2>
-    <p id="pickupDescription">Choose when you would like to collect your drinks.</p>
+
+    <p id="pickupDescription">
+      Choose when you would like to collect your drinks.
+    </p>
 
     <div class="options">
-      <button id="pickupAsap" class="option active" onclick="setPickupMode('asap')">ASAP</button>
-      <button id="pickupExact" class="option" onclick="setPickupMode('exact')">CHOOSE TIME</button>
+      <button id="pickupAsap" class="option active" onclick="setPickupMode('asap')">
+        ASAP
+      </button>
+
+      <button id="pickupExact" class="option" onclick="setPickupMode('exact')">
+        CHOOSE TIME
+      </button>
     </div>
 
     <div id="exactTimeBox" style="display:none">
       <select id="pickupTime" class="field"></select>
     </div>
 
-    <p id="pickupNote" class="note">Preparation takes approximately 10–15 minutes.</p>
+    <p id="pickupNote" class="note">
+      Preparation takes approximately 10–15 minutes.
+    </p>
 
     <button id="orderButton" class="primary" onclick="placeOrder()" disabled>
       PLACE ORDER
@@ -794,10 +1148,17 @@ h1, h2, h3, h4,
 
   <div class="panel">
     <h2 id="locationHeading">Find Us</h2>
+
     <p>📍 Savski trg 1a, Belgrade, Serbia</p>
-    <button id="directionsButton" class="primary" onclick="openDirections()">GET DIRECTIONS</button>
+
+    <button id="directionsButton" class="primary" onclick="openDirections()">
+      GET DIRECTIONS
+    </button>
   </div>
+
 </div>
+
+<!-- ORDERS -->
 
 <div id="ordersView" class="view">
   <div class="panel">
@@ -806,11 +1167,18 @@ h1, h2, h3, h4,
   </div>
 </div>
 
+<!-- REWARDS -->
+
 <div id="rewardsView" class="view">
   <div class="panel" style="text-align:center">
+
     <div style="font-size:38px">✦</div>
+
     <h2 id="rewardsHeading">TAKE AWAY Rewards</h2>
-    <p id="rewardsDescription">Every 10th drink is on us.</p>
+
+    <p id="rewardsDescription">
+      Every 10th drink is on us.
+    </p>
 
     <div id="stamps" class="reward-stamps"></div>
 
@@ -821,28 +1189,42 @@ h1, h2, h3, h4,
       Your rewards are linked to your Telegram account.
     </p>
 
-    <button id="useRewardButton" class="primary" onclick="activateReward()" style="display:none">
+    <button
+      id="useRewardButton"
+      class="primary"
+      onclick="activateReward()"
+      style="display:none"
+    >
       USE MY FREE DRINK
     </button>
+
   </div>
 </div>
 
+<!-- PROFILE -->
+
 <div id="profileView" class="view">
+
   <div class="panel" style="text-align:center">
     <div style="font-size:50px;margin-bottom:12px">☕</div>
+
     <h2 id="profileName">TAKE AWAY MEMBER</h2>
+
     <p>THAI TEA & COFFEE · BELGRADE</p>
   </div>
 
   <div class="panel">
+
     <div class="total">
       <span id="profileOrdersLabel">Total orders</span>
       <strong id="profileOrders">0</strong>
     </div>
+
     <div class="total">
       <span id="profileDrinksLabel">Drinks enjoyed</span>
       <strong id="profileDrinks">0</strong>
     </div>
+
   </div>
 
   <div class="panel">
@@ -850,6 +1232,7 @@ h1, h2, h3, h4,
     <p>Savski trg 1a, Belgrade</p>
     <p>Authentic Thai Tea · Specialty Coffee · Signature Drinks</p>
   </div>
+
 </div>
 
 <footer>
@@ -860,43 +1243,124 @@ h1, h2, h3, h4,
 
 </div>
 
-<button id="floatingCart" class="floating-cart" onclick="goToCart()" aria-label="View your order">
+<!-- FLOATING CART -->
+
+<button
+  id="floatingCart"
+  class="floating-cart"
+  onclick="goToCart()"
+  aria-label="View your order"
+>
   <span>
     <span id="floatingCartLabel">VIEW YOUR ORDER</span>
     <small id="floatingCartCount">0 drinks</small>
   </span>
+
   <strong id="floatingCartTotal">0 RSD →</strong>
 </button>
 
-<nav class="bottom-nav">
-  <button id="nav-menu" class="active" onclick="showView('menu')">
-    <span>☕</span><b id="navMenuText">MENU</b>
+<!-- PREMIUM LIQUID GLASS NAVIGATION -->
+
+<nav class="bottom-nav" aria-label="Main navigation">
+
+  <button
+    id="nav-menu"
+    class="active"
+    onclick="showView('menu')"
+    aria-label="Menu"
+  >
+    <span class="nav-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 8h13v7a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V8Z"/>
+        <path d="M18 10h1a3 3 0 0 1 0 6h-1"/>
+        <path d="M8 3c-2 2 2 2 0 4"/>
+        <path d="M13 3c-2 2 2 2 0 4"/>
+      </svg>
+    </span>
+
+    <b id="navMenuText">MENU</b>
   </button>
-  <button id="nav-orders" onclick="showView('orders')">
-    <span>🧾</span><b id="navOrdersText">ORDERS</b>
+
+  <button
+    id="nav-orders"
+    onclick="showView('orders')"
+    aria-label="Orders"
+  >
+    <span class="nav-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="3" width="14" height="18" rx="2"/>
+        <path d="M9 8h6"/>
+        <path d="M9 12h6"/>
+        <path d="M9 16h4"/>
+      </svg>
+    </span>
+
+    <b id="navOrdersText">ORDERS</b>
   </button>
-  <button id="nav-rewards" onclick="showView('rewards')">
-    <span>✦</span><b id="navRewardsText">REWARDS</b>
+
+  <button
+    id="nav-rewards"
+    onclick="showView('rewards')"
+    aria-label="Rewards"
+  >
+    <span class="nav-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/>
+      </svg>
+    </span>
+
+    <b id="navRewardsText">REWARDS</b>
   </button>
-  <button id="nav-profile" onclick="showView('profile')">
-    <span>👤</span><b id="navProfileText">PROFILE</b>
+
+  <button
+    id="nav-profile"
+    onclick="showView('profile')"
+    aria-label="Profile"
+  >
+    <span class="nav-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+      </svg>
+    </span>
+
+    <b id="navProfileText">PROFILE</b>
   </button>
+
 </nav>
 
+<!-- PRODUCT MODAL -->
+
 <div id="productModal" class="modal" onclick="closeModalOutside(event)">
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalName">
+
+  <div
+    class="modal-box"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalName"
+  >
+
     <div class="modal-head">
       <h2 id="modalName">Drink</h2>
-      <button class="close" onclick="closeModal()" aria-label="Close">×</button>
+
+      <button class="close" onclick="closeModal()" aria-label="Close">
+        ×
+      </button>
     </div>
 
     <div id="modalPrice" class="modal-price">0 RSD</div>
 
     <div id="temperatureSection" style="display:none">
       <div class="label" id="temperatureLabel">TEMPERATURE</div>
+
       <div class="options">
-        <button id="hotButton" class="option active" onclick="selectTemperature('hot')">HOT</button>
-        <button id="icedButton" class="option" onclick="selectTemperature('iced')">ICED</button>
+        <button id="hotButton" class="option active" onclick="selectTemperature('hot')">
+          HOT
+        </button>
+
+        <button id="icedButton" class="option" onclick="selectTemperature('iced')">
+          ICED
+        </button>
       </div>
     </div>
 
@@ -912,6 +1376,7 @@ h1, h2, h3, h4,
 
     <div id="syrupSection" style="display:none">
       <div class="label" id="syrupLabel">SYRUP · FREE</div>
+
       <select id="syrupSelect" class="field">
         <option value="">No syrup</option>
         <option value="vanilla">Vanilla</option>
@@ -921,15 +1386,24 @@ h1, h2, h3, h4,
     </div>
 
     <div class="label" id="quantityLabel">QUANTITY</div>
+
     <div class="options" style="grid-template-columns:55px 1fr 55px">
       <button class="option" onclick="changeModalQuantity(-1)">−</button>
-      <div id="modalQuantity" style="text-align:center;align-self:center;font-size:22px">1</div>
+
+      <div
+        id="modalQuantity"
+        style="text-align:center;align-self:center;font-size:22px"
+      >
+        1
+      </div>
+
       <button class="option" onclick="changeModalQuantity(1)">+</button>
     </div>
 
     <button id="addToCartButton" class="primary" onclick="addToCart()">
       ADD TO ORDER
     </button>
+
   </div>
 </div>
 
@@ -945,7 +1419,10 @@ try{
   tg?.disableVerticalSwipes?.();
 }catch(e){}
 
-/* HAPTICS */
+/* ================================
+   HAPTICS
+================================ */
+
 const HAPTICS={
   light(){
     try{tg?.HapticFeedback?.impactOccurred("light")}catch(e){}
@@ -976,118 +1453,188 @@ document.addEventListener("change",event=>{
 });
 
 let lastScrollSection=-1;
+
 window.addEventListener("scroll",()=>{
   const section=Math.floor(window.scrollY/450);
+
   if(section!==lastScrollSection&&lastScrollSection!==-1){
     HAPTICS.selection();
   }
+
   lastScrollSection=section;
 },{passive:true});
 
+/* ================================
+   CONFIGURATION
+================================ */
+
 const MAPS_URL="https://www.google.com/maps/search/?api=1&query=Savski+trg+1a+Belgrade";
+
+/* ================================
+   TRANSLATIONS
+================================ */
 
 const TEXT={
   en:{
     welcome:"Welcome to TAKE AWAY",
     welcomeSub:"Discover your new favorite drink.",
-    tea:"THAI TEA",coffee:"COFFEE",special:"SPECIALS",
-    cart:"Your Order",pickup:"Pickup Time",
+    tea:"THAI TEA",
+    coffee:"COFFEE",
+    special:"SPECIALS",
+    cart:"Your Order",
+    pickup:"Pickup Time",
     pickupDesc:"Choose when you would like to collect your drinks.",
-    asap:"ASAP",choose:"CHOOSE TIME",
+    asap:"ASAP",
+    choose:"CHOOSE TIME",
     pickupNote:"Preparation takes approximately 10–15 minutes.",
-    order:"PLACE ORDER",pay:"Pay at pickup · Cash or card",
-    location:"Find Us",directions:"GET DIRECTIONS",
-    orders:"My Orders",rewards:"TAKE AWAY Rewards",
+    order:"PLACE ORDER",
+    pay:"Pay at pickup · Cash or card",
+    location:"Find Us",
+    directions:"GET DIRECTIONS",
+    orders:"My Orders",
+    rewards:"TAKE AWAY Rewards",
     rewardDesc:"Every 10th drink is on us.",
     rewardExplain:"Collect stamps with completed orders. Your rewards are linked to your Telegram account.",
     useReward:"USE MY FREE DRINK",
-    free:"FREE DRINKS",add:"ADD",addOrder:"ADD TO ORDER",
-    temp:"TEMPERATURE",hot:"HOT",iced:"ICED",
+    free:"FREE DRINKS",
+    add:"ADD",
+    addOrder:"ADD TO ORDER",
+    temp:"TEMPERATURE",
+    hot:"HOT",
+    iced:"ICED",
     boba:"Add Boba +100 RSD",
     extra:"Extra Espresso Shot +150 RSD",
-    syrup:"SYRUP · FREE",quantity:"QUANTITY",
-    totalOrders:"Total orders",totalDrinks:"Drinks enjoyed",
-    navMenu:"MENU",navOrders:"ORDERS",navRewards:"REWARDS",navProfile:"PROFILE",
-    empty:"Your cart is empty.",noOrders:"No orders yet.",
+    syrup:"SYRUP · FREE",
+    quantity:"QUANTITY",
+    totalOrders:"Total orders",
+    totalDrinks:"Drinks enjoyed",
+    navMenu:"MENU",
+    navOrders:"ORDERS",
+    navRewards:"REWARDS",
+    navProfile:"PROFILE",
+    empty:"Your cart is empty.",
+    noOrders:"No orders yet.",
     success:"Order placed successfully!",
     telegram:"Please open TAKE AWAY inside Telegram to place orders.",
     loading:"Loading...",
     rewardApplied:"Free drink reward selected",
     rewardUnavailable:"No free drinks available yet.",
     error:"Something went wrong. Please try again.",
-    viewCart:"VIEW YOUR ORDER",drinks:"drinks",
+    viewCart:"VIEW YOUR ORDER",
+    drinks:"drinks",
     maxOrder:"Maximum 30 drinks per order.",
     rewardSingle:"A free reward must be one drink.",
     noPickup:"No pickup times available today"
   },
+
   sr:{
     welcome:"Dobro došli u TAKE AWAY",
     welcomeSub:"Otkrijte svoje novo omiljeno piće.",
-    tea:"TAJLANDSKI ČAJ",coffee:"KAFA",special:"SPECIJALITETI",
-    cart:"Vaša porudžbina",pickup:"Vreme preuzimanja",
+    tea:"TAJLANDSKI ČAJ",
+    coffee:"KAFA",
+    special:"SPECIJALITETI",
+    cart:"Vaša porudžbina",
+    pickup:"Vreme preuzimanja",
     pickupDesc:"Izaberite kada želite da preuzmete piće.",
-    asap:"ŠTO PRE",choose:"IZABERI VREME",
+    asap:"ŠTO PRE",
+    choose:"IZABERI VREME",
     pickupNote:"Priprema traje približno 10–15 minuta.",
-    order:"PORUČI",pay:"Plaćanje pri preuzimanju · Gotovina ili kartica",
-    location:"Pronađite nas",directions:"PUTANJA",
-    orders:"Moje porudžbine",rewards:"TAKE AWAY Nagrade",
+    order:"PORUČI",
+    pay:"Plaćanje pri preuzimanju · Gotovina ili kartica",
+    location:"Pronađite nas",
+    directions:"PUTANJA",
+    orders:"Moje porudžbine",
+    rewards:"TAKE AWAY Nagrade",
     rewardDesc:"Svako 10. piće je besplatno.",
     rewardExplain:"Sakupljajte pečate za završene porudžbine. Nagrade su povezane sa Telegram nalogom.",
     useReward:"ISKORISTI BESPLATNO PIĆE",
-    free:"BESPLATNIH PIĆA",add:"DODAJ",addOrder:"DODAJ U PORUDŽBINU",
-    temp:"TEMPERATURA",hot:"TOPLO",iced:"HLADNO",
+    free:"BESPLATNIH PIĆA",
+    add:"DODAJ",
+    addOrder:"DODAJ U PORUDŽBINU",
+    temp:"TEMPERATURA",
+    hot:"TOPLO",
+    iced:"HLADNO",
     boba:"Dodaj bobu +100 RSD",
     extra:"Dodatni espresso +150 RSD",
-    syrup:"SIRUP · BESPLATNO",quantity:"KOLIČINA",
-    totalOrders:"Ukupno porudžbina",totalDrinks:"Popijenih pića",
-    navMenu:"MENI",navOrders:"PORUDŽBINE",navRewards:"NAGRADE",navProfile:"PROFIL",
-    empty:"Korpa je prazna.",noOrders:"Još nema porudžbina.",
+    syrup:"SIRUP · BESPLATNO",
+    quantity:"KOLIČINA",
+    totalOrders:"Ukupno porudžbina",
+    totalDrinks:"Popijenih pića",
+    navMenu:"MENI",
+    navOrders:"PORUDŽBINE",
+    navRewards:"NAGRADE",
+    navProfile:"PROFIL",
+    empty:"Korpa je prazna.",
+    noOrders:"Još nema porudžbina.",
     success:"Porudžbina je uspešno poslata!",
     telegram:"Otvorite TAKE AWAY u Telegramu da biste poručili.",
     loading:"Učitavanje...",
     rewardApplied:"Besplatno piće je izabrano",
     rewardUnavailable:"Još nemate besplatnih pića.",
     error:"Došlo je do greške. Pokušajte ponovo.",
-    viewCart:"POGLEDAJ PORUDŽBINU",drinks:"pića",
+    viewCart:"POGLEDAJ PORUDŽBINU",
+    drinks:"pića",
     maxOrder:"Najviše 30 pića po porudžbini.",
     rewardSingle:"Besplatna nagrada važi za jedno piće.",
     noPickup:"Danas nema dostupnih termina"
   },
+
   ru:{
     welcome:"Добро пожаловать в TAKE AWAY",
     welcomeSub:"Найдите свой новый любимый напиток.",
-    tea:"ТАЙСКИЙ ЧАЙ",coffee:"КОФЕ",special:"СПЕЦИАЛЬНЫЕ",
-    cart:"Ваш заказ",pickup:"Время получения",
+    tea:"ТАЙСКИЙ ЧАЙ",
+    coffee:"КОФЕ",
+    special:"СПЕЦИАЛЬНЫЕ",
+    cart:"Ваш заказ",
+    pickup:"Время получения",
     pickupDesc:"Выберите удобное время получения.",
-    asap:"КАК МОЖНО СКОРЕЕ",choose:"ВЫБРАТЬ ВРЕМЯ",
+    asap:"КАК МОЖНО СКОРЕЕ",
+    choose:"ВЫБРАТЬ ВРЕМЯ",
     pickupNote:"Приготовление занимает примерно 10–15 минут.",
-    order:"ОФОРМИТЬ ЗАКАЗ",pay:"Оплата при получении · Наличные или карта",
-    location:"Как нас найти",directions:"ПОСТРОИТЬ МАРШРУТ",
-    orders:"Мои заказы",rewards:"Бонусы TAKE AWAY",
+    order:"ОФОРМИТЬ ЗАКАЗ",
+    pay:"Оплата при получении · Наличные или карта",
+    location:"Как нас найти",
+    directions:"ПОСТРОИТЬ МАРШРУТ",
+    orders:"Мои заказы",
+    rewards:"Бонусы TAKE AWAY",
     rewardDesc:"Каждый 10-й напиток бесплатно.",
     rewardExplain:"Получайте отметки за выполненные заказы. Бонусы привязаны к вашему Telegram.",
     useReward:"ИСПОЛЬЗОВАТЬ БЕСПЛАТНЫЙ НАПИТОК",
-    free:"БЕСПЛАТНЫХ НАПИТКОВ",add:"ДОБАВИТЬ",
+    free:"БЕСПЛАТНЫХ НАПИТКОВ",
+    add:"ДОБАВИТЬ",
     addOrder:"ДОБАВИТЬ В ЗАКАЗ",
-    temp:"ТЕМПЕРАТУРА",hot:"ГОРЯЧИЙ",iced:"ХОЛОДНЫЙ",
+    temp:"ТЕМПЕРАТУРА",
+    hot:"ГОРЯЧИЙ",
+    iced:"ХОЛОДНЫЙ",
     boba:"Добавить боба +100 RSD",
     extra:"Дополнительный эспрессо +150 RSD",
-    syrup:"СИРОП · БЕСПЛАТНО",quantity:"КОЛИЧЕСТВО",
-    totalOrders:"Всего заказов",totalDrinks:"Выпито напитков",
-    navMenu:"МЕНЮ",navOrders:"ЗАКАЗЫ",navRewards:"БОНУСЫ",navProfile:"ПРОФИЛЬ",
-    empty:"Корзина пуста.",noOrders:"Заказов пока нет.",
+    syrup:"СИРОП · БЕСПЛАТНО",
+    quantity:"КОЛИЧЕСТВО",
+    totalOrders:"Всего заказов",
+    totalDrinks:"Выпито напитков",
+    navMenu:"МЕНЮ",
+    navOrders:"ЗАКАЗЫ",
+    navRewards:"БОНУСЫ",
+    navProfile:"ПРОФИЛЬ",
+    empty:"Корзина пуста.",
+    noOrders:"Заказов пока нет.",
     success:"Заказ успешно оформлен!",
     telegram:"Откройте TAKE AWAY внутри Telegram для заказа.",
     loading:"Загрузка...",
     rewardApplied:"Бесплатный напиток выбран",
     rewardUnavailable:"Пока нет бесплатных напитков.",
     error:"Произошла ошибка. Попробуйте снова.",
-    viewCart:"ПОСМОТРЕТЬ ЗАКАЗ",drinks:"напитков",
+    viewCart:"ПОСМОТРЕТЬ ЗАКАЗ",
+    drinks:"напитков",
     maxOrder:"Максимум 30 напитков в заказе.",
     rewardSingle:"Бесплатный бонус действует на один напиток.",
     noPickup:"Сегодня нет доступного времени"
   }
 };
+
+/* ================================
+   DRINK DESCRIPTIONS
+================================ */
 
 const DESCRIPTIONS={
   thai:"Authentic Thai tea with creamy milk",
@@ -1106,6 +1653,10 @@ const DESCRIPTIONS={
   pumpkinlatte:"Natural pumpkin and espresso",
   kuvanovino:"Warm spiced mulled wine"
 };
+
+/* ================================
+   FALLBACK MENU
+================================ */
 
 const FALLBACK_MENU=[
   {id:"thai",name:"Classic Thai Milk Tea",price:450,category:"tea",boba:true,temperature:true},
@@ -1126,10 +1677,21 @@ const FALLBACK_MENU=[
 ];
 
 const EXTRA_IDS=[
-  "espresso","americano","cappuccino","latte",
-  "flatwhite","americanocream","tonic","bumble",
-  "pumpkinlatte","dirtymatcha"
+  "espresso",
+  "americano",
+  "cappuccino",
+  "latte",
+  "flatwhite",
+  "americanocream",
+  "tonic",
+  "bumble",
+  "pumpkinlatte",
+  "dirtymatcha"
 ];
+
+/* ================================
+   APP STATE
+================================ */
 
 let language="en";
 let category="tea";
@@ -1150,15 +1712,25 @@ const getProduct=id=>menu.find(p=>p.id===id);
 const money=n=>`${Math.round(n)} RSD`;
 const cartQuantity=()=>cart.reduce((sum,item)=>sum+Number(item.qty||0),0);
 
+/* ================================
+   HELPERS
+================================ */
+
 function escapeHTML(value){
   return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[c]);
 }
 
 function apiData(extra={}){
-  return {initData:tg?.initData||"",...extra};
+  return {
+    initData:tg?.initData||"",
+    ...extra
+  };
 }
 
 async function apiPost(path,data={}){
@@ -1168,57 +1740,108 @@ async function apiPost(path,data={}){
     body:JSON.stringify(apiData(data)),
     cache:"no-store"
   });
+
   const result=await response.json();
-  if(!response.ok)throw new Error(result.error||"Request failed");
+
+  if(!response.ok){
+    throw new Error(result.error||"Request failed");
+  }
+
   return result;
 }
 
+/* ================================
+   CART STORAGE
+================================ */
+
 function saveCart(){
-  try{localStorage.setItem("takeaway_cart_v2",JSON.stringify(cart))}catch(e){}
+  try{
+    localStorage.setItem("takeaway_cart_v2",JSON.stringify(cart));
+  }catch(e){}
 }
 
 function restoreCart(){
   try{
-    const saved=JSON.parse(localStorage.getItem("takeaway_cart_v2")||"[]");
-    cart=Array.isArray(saved)?saved.filter(x=>x&&x.id&&Number(x.qty)>0):[];
-    cart=cart.map(x=>({...x,qty:Math.max(1,Math.min(10,Number(x.qty)||1))}));
-  }catch(e){cart=[]}
+    const saved=JSON.parse(
+      localStorage.getItem("takeaway_cart_v2")||"[]"
+    );
+
+    cart=Array.isArray(saved)
+      ?saved.filter(x=>x&&x.id&&Number(x.qty)>0)
+      :[];
+
+    cart=cart.map(x=>({
+      ...x,
+      qty:Math.max(1,Math.min(10,Number(x.qty)||1))
+    }));
+  }catch(e){
+    cart=[];
+  }
 }
+
+/* ================================
+   LANGUAGE
+================================ */
 
 function setLanguage(lang){
   if(!TEXT[lang])return;
+
   language=lang;
   document.documentElement.lang=lang;
-  try{localStorage.setItem("takeaway_language",lang)}catch(e){}
+
+  try{
+    localStorage.setItem("takeaway_language",lang);
+  }catch(e){}
 
   ["en","sr","ru"].forEach(code=>{
     $("lang-"+code).classList.toggle("active",code===lang);
   });
 
   const t=tr();
+
   const labels={
-    welcome:t.welcome,welcomeSub:t.welcomeSub,
-    "cat-tea":t.tea,"cat-coffee":t.coffee,"cat-special":t.special,
-    cartHeading:t.cart,pickupHeading:t.pickup,
-    pickupDescription:t.pickupDesc,pickupAsap:t.asap,
-    pickupExact:t.choose,pickupNote:t.pickupNote,
-    orderButton:t.order,paymentNote:t.pay,
-    locationHeading:t.location,directionsButton:t.directions,
-    ordersHeading:t.orders,rewardsHeading:t.rewards,
-    rewardsDescription:t.rewardDesc,rewardExplanation:t.rewardExplain,
+    "cat-tea":t.tea,
+    "cat-coffee":t.coffee,
+    "cat-special":t.special,
+    cartHeading:t.cart,
+    pickupHeading:t.pickup,
+    pickupDescription:t.pickupDesc,
+    pickupAsap:t.asap,
+    pickupExact:t.choose,
+    pickupNote:t.pickupNote,
+    orderButton:t.order,
+    paymentNote:t.pay,
+    locationHeading:t.location,
+    directionsButton:t.directions,
+    ordersHeading:t.orders,
+    rewardsHeading:t.rewards,
+    rewardsDescription:t.rewardDesc,
+    rewardExplanation:t.rewardExplain,
     useRewardButton:t.useReward,
-    profileOrdersLabel:t.totalOrders,profileDrinksLabel:t.totalDrinks,
-    navMenuText:t.navMenu,navOrdersText:t.navOrders,
-    navRewardsText:t.navRewards,navProfileText:t.navProfile,
-    temperatureLabel:t.temp,hotButton:t.hot,icedButton:t.iced,
-    bobaLabel:t.boba,extraLabel:t.extra,
-    syrupLabel:t.syrup,quantityLabel:t.quantity,
+    profileOrdersLabel:t.totalOrders,
+    profileDrinksLabel:t.totalDrinks,
+    navMenuText:t.navMenu,
+    navOrdersText:t.navOrders,
+    navRewardsText:t.navRewards,
+    navProfileText:t.navProfile,
+    temperatureLabel:t.temp,
+    hotButton:t.hot,
+    icedButton:t.iced,
+    bobaLabel:t.boba,
+    extraLabel:t.extra,
+    syrupLabel:t.syrup,
+    quantityLabel:t.quantity,
     floatingCartLabel:t.viewCart
   };
+
   for(const [id,value] of Object.entries(labels)){
-    if($(id))$(id).textContent=value;
+    if($(id)){
+      $(id).textContent=value;
+    }
   }
+
   $("categoryTitle").textContent=t[category];
+
   renderProducts();
   renderCart();
   renderRewards();
@@ -1226,14 +1849,25 @@ function setLanguage(lang){
   populatePickupTimes();
 }
 
+/* ================================
+   NAVIGATION
+================================ */
+
 function showView(view){
   currentView=view;
+
   ["menu","orders","rewards","profile"].forEach(name=>{
     $(name+"View").classList.toggle("active",name===view);
     $("nav-"+name).classList.toggle("active",name===view);
   });
+
   updateFloatingCart();
-  window.scrollTo({top:0,behavior:"smooth"});
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
   if(view==="orders")loadOrders();
   if(view==="rewards")loadRewards();
   if(view==="profile")loadProfile();
@@ -1241,22 +1875,37 @@ function showView(view){
 
 function showCategory(name){
   category=name;
+
   ["tea","coffee","special"].forEach(c=>{
     $("cat-"+c).classList.toggle("active",c===name);
   });
+
   $("categoryTitle").textContent=tr()[name];
+
   renderProducts();
 }
 
+/* ================================
+   DRINK VISUALS
+================================ */
+
 function drinkVisual(id){
   const cupClass={
-    thai:"",green:"green",espresso:"espresso",
-    americano:"americano",cappuccino:"cappuccino",
-    latte:"latte",flatwhite:"flatwhite",
-    americanocream:"americanocream",tonic:"tonic",
-    bumble:"bumble",strawberrymatcha:"strawberrymatcha",
-    matchalatte:"matchalatte",dirtymatcha:"dirtymatcha",
-    pumpkinlatte:"pumpkinlatte",kuvanovino:"kuvanovino"
+    thai:"",
+    green:"green",
+    espresso:"espresso",
+    americano:"americano",
+    cappuccino:"cappuccino",
+    latte:"latte",
+    flatwhite:"flatwhite",
+    americanocream:"americanocream",
+    tonic:"tonic",
+    bumble:"bumble",
+    strawberrymatcha:"strawberrymatcha",
+    matchalatte:"matchalatte",
+    dirtymatcha:"dirtymatcha",
+    pumpkinlatte:"pumpkinlatte",
+    kuvanovino:"kuvanovino"
   }[id]||"";
 
   return `
@@ -1269,15 +1918,25 @@ function drinkVisual(id){
   `;
 }
 
+/* ================================
+   PRODUCT RENDERING
+================================ */
+
 function renderProducts(){
   const items=menu.filter(p=>p.category===category);
+
   $("products").innerHTML=items.map(p=>`
     <div class="card">
       ${p.tag?`<div class="tag">${escapeHTML(p.tag)}</div>`:""}
+
       ${drinkVisual(p.id)}
+
       <h3>${escapeHTML(p.name)}</h3>
+
       <p>${escapeHTML(DESCRIPTIONS[p.id]||"")}</p>
+
       <div class="price">${money(p.price)}</div>
+
       <button class="add" onclick="openProduct('${p.id}')">
         + ${tr().add}
       </button>
@@ -1285,18 +1944,26 @@ function renderProducts(){
   `).join("");
 }
 
+/* ================================
+   PRODUCT MODAL
+================================ */
+
 function openProduct(id){
   const p=getProduct(id);
+
   if(!p)return;
+
   selectedProduct=p;
   selectedTemperature="hot";
   modalQuantity=1;
 
   $("modalName").textContent=p.name;
   $("modalQuantity").textContent="1";
+
   $("bobaCheckbox").checked=false;
   $("extraCheckbox").checked=false;
   $("syrupSelect").value="";
+
   $("temperatureSection").style.display=p.temperature?"block":"none";
   $("bobaSection").style.display=p.boba?"flex":"none";
   $("extraSection").style.display=EXTRA_IDS.includes(id)?"flex":"none";
@@ -1304,6 +1971,7 @@ function openProduct(id){
 
   selectTemperature("hot");
   updateModalPrice();
+
   $("productModal").classList.add("show");
   document.body.style.overflow="hidden";
 }
@@ -1314,31 +1982,57 @@ function closeModal(){
 }
 
 function closeModalOutside(event){
-  if(event.target.id==="productModal")closeModal();
+  if(event.target.id==="productModal"){
+    closeModal();
+  }
 }
 
 function selectTemperature(temp){
   selectedTemperature=temp;
+
   $("hotButton").classList.toggle("active",temp==="hot");
   $("icedButton").classList.toggle("active",temp==="iced");
+
   updateModalPrice();
 }
 
 function changeModalQuantity(delta){
-  modalQuantity=Math.max(1,Math.min(10,modalQuantity+delta));
+  modalQuantity=Math.max(
+    1,
+    Math.min(10,modalQuantity+delta)
+  );
+
   $("modalQuantity").textContent=modalQuantity;
+
   updateModalPrice();
 }
 
 function updateModalPrice(){
   if(!selectedProduct)return;
+
   let price=Number(selectedProduct.price);
-  if(selectedTemperature==="iced")price+=Number(selectedProduct.iced_surcharge||0);
-  if($("bobaCheckbox").checked)price+=100;
-  if($("extraCheckbox").checked)price+=150;
+
+  if(selectedTemperature==="iced"){
+    price+=Number(selectedProduct.iced_surcharge||0);
+  }
+
+  if($("bobaCheckbox").checked){
+    price+=100;
+  }
+
+  if($("extraCheckbox").checked){
+    price+=150;
+  }
+
   $("modalPrice").textContent=money(price*modalQuantity);
-  $("addToCartButton").textContent=`${tr().addOrder} · ${money(price*modalQuantity)}`;
+
+  $("addToCartButton").textContent=
+    `${tr().addOrder} · ${money(price*modalQuantity)}`;
 }
+
+/* ================================
+   ADD TO CART
+================================ */
 
 function addToCart(){
   if(!selectedProduct)return;
@@ -1352,9 +2046,15 @@ function addToCart(){
     id:selectedProduct.id,
     qty:modalQuantity,
     temperature:selectedProduct.temperature?selectedTemperature:null,
-    boba:Boolean(selectedProduct.boba&&$("bobaCheckbox").checked),
-    extra_shot:Boolean(EXTRA_IDS.includes(selectedProduct.id)&&$("extraCheckbox").checked),
-    syrup:EXTRA_IDS.includes(selectedProduct.id)?($("syrupSelect").value||null):null
+    boba:Boolean(
+      selectedProduct.boba&&$("bobaCheckbox").checked
+    ),
+    extra_shot:Boolean(
+      EXTRA_IDS.includes(selectedProduct.id)&&$("extraCheckbox").checked
+    ),
+    syrup:EXTRA_IDS.includes(selectedProduct.id)
+      ?($("syrupSelect").value||null)
+      :null
   };
 
   const existing=cart.find(x=>
@@ -1370,6 +2070,7 @@ function addToCart(){
       showMessage("Maximum 10 drinks per item.");
       return;
     }
+
     existing.qty+=item.qty;
   }else{
     cart.push(item);
@@ -1377,15 +2078,23 @@ function addToCart(){
 
   rewardCartIndex=null;
   rewardMode=false;
+
   saveCart();
   renderCart();
   closeModal();
+
   HAPTICS.medium();
 }
 
+/* ================================
+   CART PRICING
+================================ */
+
 function unitPrice(item){
   const p=getProduct(item.id);
+
   if(!p)return 0;
+
   return Number(p.price)+
     (item.temperature==="iced"?Number(p.iced_surcharge||0):0)+
     (item.boba?100:0)+
@@ -1396,56 +2105,95 @@ function linePrice(item,index){
   const p=getProduct(item.id);
   const base=Number(p?.price||0);
   const unit=unitPrice(item);
+
   if(index===rewardCartIndex){
     return Math.max(0,unit-base);
   }
+
   return unit*item.qty;
 }
 
 function cartTotal(){
-  return cart.reduce((sum,item,index)=>sum+linePrice(item,index),0);
+  return cart.reduce(
+    (sum,item,index)=>sum+linePrice(item,index),
+    0
+  );
 }
 
 function itemDescription(item){
   const parts=[];
+
   if(item.temperature)parts.push(item.temperature);
   if(item.boba)parts.push("Boba");
   if(item.extra_shot)parts.push("Extra shot");
   if(item.syrup)parts.push(item.syrup.replace("_"," "));
+
   return parts.join(" · ");
 }
+
+/* ================================
+   FLOATING CART
+================================ */
 
 function updateFloatingCart(){
   const floating=$("floatingCart");
   const quantity=cartQuantity();
-  floating.classList.toggle("show",quantity>0&&currentView==="menu");
-  $("floatingCartCount").textContent=`${quantity} ${tr().drinks}`;
-  $("floatingCartTotal").textContent=`${money(cartTotal())} →`;
+
+  floating.classList.toggle(
+    "show",
+    quantity>0&&currentView==="menu"
+  );
+
+  $("floatingCartCount").textContent=
+    `${quantity} ${tr().drinks}`;
+
+  $("floatingCartTotal").textContent=
+    `${money(cartTotal())} →`;
 }
 
 function goToCart(){
-  if(currentView!=="menu")showView("menu");
-  $("cartPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  if(currentView!=="menu"){
+    showView("menu");
+  }
+
+  $("cartPanel").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 }
+
+/* ================================
+   CART RENDERING
+================================ */
 
 function renderCart(){
   const container=$("cartItems");
 
   if(!cart.length){
-    container.innerHTML=`<div class="empty">${tr().empty}</div>`;
+    container.innerHTML=
+      `<div class="empty">${tr().empty}</div>`;
+
     $("cartTotal").style.display="none";
     $("orderButton").disabled=true;
+
     updateFloatingCart();
     return;
   }
 
-  if(rewardCartIndex!==null&&
-     (!cart[rewardCartIndex]||cart[rewardCartIndex].qty!==1)){
+  if(
+    rewardCartIndex!==null&&
+    (!cart[rewardCartIndex]||cart[rewardCartIndex].qty!==1)
+  ){
     rewardCartIndex=null;
   }
 
-  if(rewardMode&&rewardCartIndex===null&&rewards.free_drinks>0){
+  if(
+    rewardMode&&
+    rewardCartIndex===null&&
+    rewards.free_drinks>0
+  ){
     const index=cart.findIndex(item=>item.qty===1);
+
     if(index!==-1){
       rewardCartIndex=index;
       rewardMode=false;
@@ -1454,32 +2202,51 @@ function renderCart(){
 
   container.innerHTML=cart.map((item,index)=>{
     const p=getProduct(item.id);
+
     return `
       <div class="cart-line">
+
         <div class="cart-info">
           <strong>${escapeHTML(p?.name||item.id)}</strong>
+
           <small>${escapeHTML(itemDescription(item))}</small>
-          ${index===rewardCartIndex?
-            `<small style="color:var(--gold)">✦ ${escapeHTML(tr().rewardApplied)}</small>`:""}
+
+          ${index===rewardCartIndex
+            ?`<small style="color:var(--gold)">
+                ✦ ${escapeHTML(tr().rewardApplied)}
+              </small>`
+            :""
+          }
         </div>
+
         <div class="quantity">
           <button onclick="changeCartQuantity(${index},-1)">−</button>
+
           <b>${item.qty}</b>
+
           <button onclick="changeCartQuantity(${index},1)">+</button>
         </div>
-        <div class="cart-cost">${money(linePrice(item,index))}</div>
+
+        <div class="cart-cost">
+          ${money(linePrice(item,index))}
+        </div>
+
       </div>
     `;
   }).join("");
 
   $("cartTotal").style.display="flex";
   $("totalValue").textContent=money(cartTotal());
-  $("orderButton").disabled=sendingOrder||cartQuantity()>30;
+
+  $("orderButton").disabled=
+    sendingOrder||cartQuantity()>30;
+
   updateFloatingCart();
 }
 
 function changeCartQuantity(index,delta){
   if(!cart[index])return;
+
   if(delta>0&&cartQuantity()>=30){
     showMessage(tr().maxOrder);
     return;
@@ -1489,70 +2256,141 @@ function changeCartQuantity(index,delta){
 
   if(cart[index].qty<=0){
     cart.splice(index,1);
-    if(rewardCartIndex===index)rewardCartIndex=null;
-    else if(rewardCartIndex!==null&&index<rewardCartIndex)rewardCartIndex--;
+
+    if(rewardCartIndex===index){
+      rewardCartIndex=null;
+    }else if(
+      rewardCartIndex!==null&&
+      index<rewardCartIndex
+    ){
+      rewardCartIndex--;
+    }
   }else{
     cart[index].qty=Math.min(cart[index].qty,10);
-    if(rewardCartIndex===index&&cart[index].qty!==1)rewardCartIndex=null;
+
+    if(
+      rewardCartIndex===index&&
+      cart[index].qty!==1
+    ){
+      rewardCartIndex=null;
+    }
   }
 
-  if(!cart.length)rewardCartIndex=null;
+  if(!cart.length){
+    rewardCartIndex=null;
+  }
+
   saveCart();
   renderCart();
 }
 
+/* ================================
+   PICKUP TIME
+================================ */
+
 function setPickupMode(mode){
   pickupMode=mode;
-  $("pickupAsap").classList.toggle("active",mode==="asap");
-  $("pickupExact").classList.toggle("active",mode==="exact");
-  $("exactTimeBox").style.display=mode==="exact"?"block":"none";
-  if(mode==="exact")populatePickupTimes();
+
+  $("pickupAsap").classList.toggle(
+    "active",
+    mode==="asap"
+  );
+
+  $("pickupExact").classList.toggle(
+    "active",
+    mode==="exact"
+  );
+
+  $("exactTimeBox").style.display=
+    mode==="exact"?"block":"none";
+
+  if(mode==="exact"){
+    populatePickupTimes();
+  }
 }
 
 function localDateTime(date){
   const pad=n=>String(n).padStart(2,"0");
+
   return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:00`;
 }
 
 function populatePickupTimes(){
   const select=$("pickupTime");
   const now=new Date();
+
   select.innerHTML="";
 
   const first=new Date(now.getTime()+15*60000);
-  first.setMinutes(Math.ceil(first.getMinutes()/5)*5,0,0);
+
+  first.setMinutes(
+    Math.ceil(first.getMinutes()/5)*5,
+    0,
+    0
+  );
 
   const end=new Date(now);
   end.setHours(17,0,0,0);
 
-  for(let time=new Date(first);time<end;time.setMinutes(time.getMinutes()+5)){
+  for(
+    let time=new Date(first);
+    time<end;
+    time.setMinutes(time.getMinutes()+5)
+  ){
     if(time.getHours()<8)continue;
+
     const option=document.createElement("option");
+
     option.value=localDateTime(time);
-    option.textContent=time.toLocaleTimeString("en-GB",{
-      hour:"2-digit",minute:"2-digit"
-    });
+
+    option.textContent=time.toLocaleTimeString(
+      "en-GB",
+      {
+        hour:"2-digit",
+        minute:"2-digit"
+      }
+    );
+
     select.appendChild(option);
   }
 
   if(!select.options.length){
     const option=document.createElement("option");
+
     option.textContent=tr().noPickup;
     option.value="";
+
     select.appendChild(option);
   }
 }
 
 function selectedPickup(){
-  if(pickupMode==="exact")return $("pickupTime").value;
-  return localDateTime(new Date(Date.now()+15*60000));
+  if(pickupMode==="exact"){
+    return $("pickupTime").value;
+  }
+
+  return localDateTime(
+    new Date(Date.now()+15*60000)
+  );
 }
+
+/* ================================
+   MESSAGES
+================================ */
 
 function showMessage(text){
   $("message").textContent=text;
   $("message").classList.add("show");
-  $("message").scrollIntoView({behavior:"smooth",block:"center"});
+
+  $("message").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
 }
+
+/* ================================
+   PLACE ORDER
+================================ */
 
 async function placeOrder(){
   if(sendingOrder||!cart.length)return;
@@ -1567,18 +2405,23 @@ async function placeOrder(){
     return;
   }
 
-  if(rewardCartIndex!==null&&cart[rewardCartIndex]?.qty!==1){
+  if(
+    rewardCartIndex!==null&&
+    cart[rewardCartIndex]?.qty!==1
+  ){
     showMessage(tr().rewardSingle);
     return;
   }
 
   const pickup=selectedPickup();
+
   if(!pickup){
     showMessage(tr().noPickup);
     return;
   }
 
   sendingOrder=true;
+
   $("orderButton").disabled=true;
   $("orderButton").textContent=tr().loading;
 
@@ -1600,58 +2443,91 @@ async function placeOrder(){
       payload.reward_item_index=rewardCartIndex;
     }
 
-    const result=await apiPost("/api/order",payload);
-    if(!result.success)throw new Error(result.error||tr().error);
+    const result=await apiPost(
+      "/api/order",
+      payload
+    );
+
+    if(!result.success){
+      throw new Error(result.error||tr().error);
+    }
 
     cart=[];
     rewardCartIndex=null;
     rewardMode=false;
+
     saveCart();
     renderCart();
 
-    showMessage(`${tr().success} #${result.order_id}`);
+    showMessage(
+      `${tr().success} #${result.order_id}`
+    );
+
     HAPTICS.success();
 
     await Promise.allSettled([
-      loadRewards(),loadOrders(),loadProfile()
+      loadRewards(),
+      loadOrders(),
+      loadProfile()
     ]);
+
   }catch(error){
     showMessage(error.message||tr().error);
     HAPTICS.error();
+
   }finally{
     sendingOrder=false;
     renderCart();
+
     $("orderButton").textContent=tr().order;
   }
 }
+
+/* ================================
+   REWARDS
+================================ */
 
 async function loadRewards(){
   if(!tg?.initData){
     renderRewards();
     return;
   }
+
   try{
     const result=await apiPost("/api/rewards");
+
     rewards={
       stamps:Number(result.stamps||0),
       free_drinks:Number(result.free_drinks||0)
     };
+
     renderRewards();
+
   }catch(error){
     console.error("Rewards:",error);
   }
 }
 
 function renderRewards(){
-  const stamps=Math.max(0,Math.min(9,rewards.stamps||0));
-  $("stamps").innerHTML=Array.from({length:9},(_,i)=>`
-    <div class="stamp ${i<stamps?"filled":""}">
-      ${i<stamps?"★":"✦"}
-    </div>
-  `).join("");
+  const stamps=Math.max(
+    0,
+    Math.min(9,rewards.stamps||0)
+  );
 
-  $("rewardCount").textContent=`${rewards.free_drinks} ${tr().free}`;
-  $("useRewardButton").style.display=rewards.free_drinks>0?"block":"none";
+  $("stamps").innerHTML=Array.from(
+    {length:9},
+    (_,i)=>`
+      <div class="stamp ${i<stamps?"filled":""}">
+        ${i<stamps?"★":"✦"}
+      </div>
+    `
+  ).join("");
+
+  $("rewardCount").textContent=
+    `${rewards.free_drinks} ${tr().free}`;
+
+  $("useRewardButton").style.display=
+    rewards.free_drinks>0?"block":"none";
 }
 
 function activateReward(){
@@ -1662,7 +2538,10 @@ function activateReward(){
 
   showView("menu");
 
-  const index=cart.findIndex(item=>item.qty===1);
+  const index=cart.findIndex(
+    item=>item.qty===1
+  );
+
   if(index!==-1){
     rewardCartIndex=index;
     rewardMode=false;
@@ -1672,12 +2551,21 @@ function activateReward(){
   }
 
   renderCart();
+
   if(rewardCartIndex!==null){
-    $("cartPanel").scrollIntoView({behavior:"smooth"});
+    $("cartPanel").scrollIntoView({
+      behavior:"smooth"
+    });
   }else{
-    $("products").scrollIntoView({behavior:"smooth"});
+    $("products").scrollIntoView({
+      behavior:"smooth"
+    });
   }
 }
+
+/* ================================
+   ORDER HISTORY
+================================ */
 
 async function loadOrders(){
   if(!tg?.initData){
@@ -1690,106 +2578,204 @@ async function loadOrders(){
     const orders=result.orders||[];
 
     if(!orders.length){
-      $("ordersList").innerHTML=`<div class="empty">${tr().noOrders}</div>`;
+      $("ordersList").innerHTML=
+        `<div class="empty">${tr().noOrders}</div>`;
+
       return;
     }
 
     $("ordersList").innerHTML=orders.map(order=>{
-      const items=Array.isArray(order.items)?order.items:[];
+      const items=Array.isArray(order.items)
+        ?order.items
+        :[];
+
       return `
         <div class="order-card">
+
           <div class="order-top">
-            <strong>ORDER #${escapeHTML(order.id||order.order_id||"")}</strong>
-            <span class="status">${escapeHTML(order.status||"new")}</span>
+            <strong>
+              ORDER #${escapeHTML(order.id||order.order_id||"")}
+            </strong>
+
+            <span class="status">
+              ${escapeHTML(order.status||"new")}
+            </span>
           </div>
-          <p>${items.map(item=>
-            `${escapeHTML(item.qty||1)} × ${escapeHTML(item.name||item.id||"Drink")}`
-          ).join("<br>")}</p>
+
+          <p>
+            ${items.map(item=>
+              `${escapeHTML(item.qty||1)} × ${escapeHTML(item.name||item.id||"Drink")}`
+            ).join("<br>")}
+          </p>
+
           <div class="order-top">
             <small>${escapeHTML(order.created_at||"")}</small>
-            <strong>${money(Number(order.total||0))}</strong>
+
+            <strong>
+              ${money(Number(order.total||0))}
+            </strong>
           </div>
+
         </div>
       `;
     }).join("");
+
   }catch(error){
-    $("ordersList").textContent=error.message||tr().error;
+    $("ordersList").textContent=
+      error.message||tr().error;
   }
 }
 
+/* ================================
+   PROFILE
+================================ */
+
 async function loadProfile(){
   if(!tg?.initData){
-    $("profileName").textContent="TAKE AWAY MEMBER";
+    $("profileName").textContent=
+      "TAKE AWAY MEMBER";
+
     return;
   }
+
   try{
     const profile=await apiPost("/api/profile");
-    $("profileName").textContent=profile.name||"TAKE AWAY MEMBER";
-    $("profileOrders").textContent=profile.orders||0;
-    $("profileDrinks").textContent=profile.drinks||0;
+
+    $("profileName").textContent=
+      profile.name||"TAKE AWAY MEMBER";
+
+    $("profileOrders").textContent=
+      profile.orders||0;
+
+    $("profileDrinks").textContent=
+      profile.drinks||0;
+
   }catch(error){
     console.error("Profile:",error);
   }
 }
 
+/* ================================
+   DIRECTIONS
+================================ */
+
 function openDirections(){
   if(tg?.initData){
-    apiPost("/api/analytics/directions",{source:"miniapp"}).catch(()=>{});
+    apiPost(
+      "/api/analytics/directions",
+      {source:"miniapp"}
+    ).catch(()=>{});
   }
+
   try{
-    if(tg?.openLink)tg.openLink(MAPS_URL);
-    else window.open(MAPS_URL,"_blank","noopener,noreferrer");
+    if(tg?.openLink){
+      tg.openLink(MAPS_URL);
+    }else{
+      window.open(
+        MAPS_URL,
+        "_blank",
+        "noopener,noreferrer"
+      );
+    }
   }catch(e){
     window.location.href=MAPS_URL;
   }
 }
 
+/* ================================
+   MENU LOADING
+================================ */
+
 async function loadMenu(){
   try{
-    const response=await fetch("/api/menu",{cache:"no-store"});
-    if(!response.ok)throw new Error("Menu unavailable");
+    const response=await fetch(
+      "/api/menu",
+      {cache:"no-store"}
+    );
+
+    if(!response.ok){
+      throw new Error("Menu unavailable");
+    }
+
     const data=await response.json();
-    if(!Array.isArray(data)||!data.length)throw new Error("Empty menu");
+
+    if(!Array.isArray(data)||!data.length){
+      throw new Error("Empty menu");
+    }
+
     menu=data;
+
   }catch(error){
     console.error("Menu:",error);
     menu=FALLBACK_MENU;
   }
+
   renderProducts();
   renderCart();
 }
 
+/* ================================
+   ANALYTICS
+================================ */
+
 function trackOpen(){
   if(!tg?.initData)return;
-  apiPost("/api/analytics/open",{source:"miniapp"}).catch(()=>{});
+
+  apiPost(
+    "/api/analytics/open",
+    {source:"miniapp"}
+  ).catch(()=>{});
 }
 
+/* ================================
+   KEYBOARD
+================================ */
+
 document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"&&$("productModal").classList.contains("show")){
+  if(
+    event.key==="Escape"&&
+    $("productModal").classList.contains("show")
+  ){
     closeModal();
   }
 });
+
+/* ================================
+   INITIALIZATION
+================================ */
 
 document.addEventListener("DOMContentLoaded",async()=>{
   restoreCart();
 
   let savedLanguage="en";
+
   try{
-    savedLanguage=localStorage.getItem("takeaway_language")||"en";
+    savedLanguage=
+      localStorage.getItem("takeaway_language")||"en";
   }catch(e){}
 
-  setLanguage(TEXT[savedLanguage]?savedLanguage:"en");
+  setLanguage(
+    TEXT[savedLanguage]?savedLanguage:"en"
+  );
+
   populatePickupTimes();
+
   await loadMenu();
+
   renderRewards();
+
   trackOpen();
 
   if(tg?.initData){
     Promise.allSettled([
-      loadRewards(),loadOrders(),loadProfile()
+      loadRewards(),
+      loadOrders(),
+      loadProfile()
     ]);
   }
 });
+
 </script>
+
 </body>
 </html>
