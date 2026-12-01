@@ -597,7 +597,127 @@ footer strong{color:var(--gold)}
   }
 }
 </style>
-</head>
+/* =====================================
+   TAKE AWAY — PREMIUM LIQUID GLASS NAV
+   ===================================== */
+
+/* Bottom navigation container */
+.bottom-nav,
+.bottom-bar,
+.tab-bar,
+nav.bottom {
+    background: linear-gradient(
+        135deg,
+        rgba(248, 231, 197, 0.16),
+        rgba(32, 59, 43, 0.65) 45%,
+        rgba(248, 231, 197, 0.10)
+    ) !important;
+
+    backdrop-filter: blur(28px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+
+    border: 1px solid rgba(248, 231, 197, 0.28) !important;
+
+    border-radius: 30px !important;
+
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Premium glass reflection */
+.bottom-nav::before,
+.bottom-bar::before,
+.tab-bar::before,
+nav.bottom::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+/* Navigation buttons */
+.bottom-nav button,
+.bottom-bar button,
+.tab-bar button,
+nav.bottom button {
+    border-radius: 22px !important;
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Active navigation button */
+.bottom-nav button.active,
+.bottom-bar button.active,
+.tab-bar button.active,
+nav.bottom button.active {
+    background: linear-gradient(
+        145deg,
+        rgba(248, 231, 197, 0.22),
+        rgba(248, 231, 197, 0.08)
+    ) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 4px 18px rgba(0, 0, 0, 0.12) !important;
+
+    border: 1px solid rgba(248, 231, 197, 0.20) !important;
+}
+
+/* Touch animation */
+.bottom-nav button:active,
+.bottom-bar button:active,
+.tab-bar button:active,
+nav.bottom button:active {
+    transform: scale(0.94);
+}
+
+/* Keep cream-colored icons and labels */
+.bottom-nav,
+.bottom-bar,
+.tab-bar,
+nav.bottom {
+    color: #F8E7C5;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .bottom-nav button,
+    .bottom-bar button,
+    .tab-bar button,
+    nav.bottom button {
+        transition: none;
+    }
+}/* TAKE AWAY — BRAND TYPOGRAPHY */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
+
+body,
+button,
+input,
+select,
+textarea,
+h1, h2, h3, h4,
+.nav-label,
+.category-title {
+    font-family: 'Archivo Black', sans-serif !important;
+}</head>
 
 <body>
 <div class="app">
