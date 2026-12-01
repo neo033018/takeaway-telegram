@@ -3,109 +3,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#043923">
+<meta name="theme-color" content="#213C2C">
+<meta name="color-scheme" content="dark">
 <title>TAKE AWAY | Thai Tea & Coffee</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
 :root{
-  --green:#043923;
-  --dark:#032b1c;
-  --gold:#d6b36a;
-  --cream:#f6f0e5;
+  --green:#213C2C;
+  --dark:#172D21;
+  --deep:#102319;
+  --gold:#F8E9C9;
+  --cream:#F8E9C9;
   --white:#fff;
-  --muted:#ffffffa6;
-  --line:#ffffff25;
+  --muted:rgba(248,233,201,.68);
+  --line:rgba(248,233,201,.17);
+  --glass:rgba(255,255,255,.085);
+  --glass-border:rgba(255,255,255,.18);
+  --ease-ios:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box}
-html{background:var(--dark)}
+html{
+  background:var(--dark);
+  scroll-behavior:smooth;
+  -webkit-tap-highlight-color:transparent;
+}
 body{
   margin:0;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  background:linear-gradient(150deg,#0b5437 0%,#043923 30%,#032b1c 100%);
-  color:white;
+  background:
+    radial-gradient(ellipse at 50% -10%,#365642 0%,transparent 55%),
+    linear-gradient(160deg,#213C2C 0%,#172D21 100%);
+  color:var(--cream);
   min-height:100vh;
-  padding-bottom:110px;
+  padding-bottom:125px;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:contain;
 }
 button,input,select{font:inherit}
-button{cursor:pointer;border:0}
+button{
+  cursor:pointer;
+  border:0;
+  transition:
+    transform .22s var(--ease-ios),
+    background .25s ease,
+    color .25s ease,
+    box-shadow .25s ease,
+    opacity .25s ease;
+}
 button:disabled{opacity:.45;cursor:not-allowed}
-button:active{transform:scale(.98)}
+button:active{transform:scale(.965)}
+button:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+}
 .app{max-width:600px;margin:auto}
-header{text-align:center;padding:22px 16px 12px}
-.logo-img{display:block;width:96px;height:96px;object-fit:contain;margin:0 auto 9px}
-.brand{font-family:Georgia,serif;font-size:29px;letter-spacing:7px}
-.brand-sub{font-size:10px;letter-spacing:4px;margin-top:7px}
+header{
+  text-align:center;
+  padding:25px 16px 18px;
+}
+.logo-img{
+  display:block;
+  width:112px;
+  height:112px;
+  object-fit:contain;
+  margin:0 auto 9px;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.12));
+}
+.brand{
+  font-family:Georgia,serif;
+  font-size:29px;
+  letter-spacing:6px;
+  color:var(--cream);
+}
+.brand-sub{
+  font-size:10px;
+  letter-spacing:4px;
+  margin-top:7px;
+  opacity:.85;
+}
 .gold{color:var(--gold)}
-.tagline{color:var(--gold);font-family:Georgia,serif;font-size:11px;letter-spacing:2px;margin-top:12px}
-.languages{display:flex;justify-content:center;gap:6px;margin-top:17px}
+.tagline{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:12px;
+  opacity:.78;
+}
+.languages{
+  display:inline-flex;
+  justify-content:center;
+  gap:4px;
+  margin-top:18px;
+  padding:5px;
+  border-radius:16px;
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
 .languages button{
-  color:white;background:#ffffff15;border:1px solid #ffffff30;
-  border-radius:10px;padding:9px 14px;font-weight:700;font-size:12px;
+  color:var(--cream);
+  background:transparent;
+  border:0;
+  border-radius:12px;
+  padding:10px 16px;
+  font-weight:700;
+  font-size:12px;
 }
-.languages button.active{background:var(--gold);color:var(--dark)}
+.languages button.active{
+  background:var(--cream);
+  color:var(--green);
+  box-shadow:0 3px 12px rgba(0,0,0,.12);
+}
 .hero{
-  position:relative;height:185px;overflow:hidden;
-  background:linear-gradient(120deg,#064c32,#092f24);
+  position:relative;
+  height:185px;
+  overflow:hidden;
+  margin:0 12px;
+  border-radius:24px;
+  background:linear-gradient(120deg,#31513d,#172D21);
+  box-shadow:0 12px 35px rgba(0,0,0,.18);
 }
-.hero img{width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:brightness(.78)}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#032b1c)}
-.hero-text{position:absolute;bottom:20px;left:0;right:0;text-align:center;z-index:1}
-.hero-text strong{font:19px Georgia,serif;letter-spacing:2px}
-.hero-text small{display:block;margin-top:6px;letter-spacing:2px;color:#ffffffbb}
-.welcome{padding:18px 17px 5px}
-.welcome h2{font:25px Georgia,serif;margin:0 0 7px}
-.welcome p{font-size:12px;color:var(--muted);margin:0}
+.hero img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 45%;
+  filter:brightness(.78);
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent 40%,rgba(16,35,25,.9));
+}
+.hero-text{
+  position:absolute;
+  bottom:20px;
+  left:0;
+  right:0;
+  text-align:center;
+  z-index:1;
+}
+.hero-text strong{
+  font:19px Georgia,serif;
+  letter-spacing:2px;
+}
+.hero-text small{
+  display:block;
+  margin-top:6px;
+  letter-spacing:2px;
+  color:#ffffffbb;
+}
+.welcome{padding:21px 17px 7px}
+.welcome h2{
+  font:25px Georgia,serif;
+  margin:0 0 7px;
+}
+.welcome p{
+  font-size:12px;
+  color:var(--muted);
+  margin:0;
+}
 .categories{
-  position:sticky;top:0;z-index:15;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
-  padding:12px;background:#032b1cef;backdrop-filter:blur(15px);
+  position:sticky;
+  top:0;
+  z-index:15;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  padding:12px;
+  background:rgba(23,45,33,.88);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
 }
 .category{
-  padding:13px 5px;border-radius:13px;background:#ffffff18;
-  color:white;font-weight:800;font-size:12px;
+  padding:13px 5px;
+  border-radius:15px;
+  background:rgba(255,255,255,.09);
+  color:var(--cream);
+  border:1px solid var(--glass-border);
+  font-weight:800;
+  font-size:12px;
 }
-.category.active{background:white;color:var(--green)}
-.section-title{display:flex;align-items:center;gap:12px;padding:15px 14px 18px}
-.section-title span{font:23px Georgia,serif;letter-spacing:3px}
-.section-title:after{content:"";height:1px;flex:1;background:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:0 12px 18px}
+.category.active{
+  background:var(--cream);
+  color:var(--green);
+  box-shadow:0 5px 18px rgba(0,0,0,.12);
+}
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:15px 14px 18px;
+}
+.section-title span{
+  font:23px Georgia,serif;
+  letter-spacing:3px;
+}
+.section-title:after{
+  content:"";
+  height:1px;
+  flex:1;
+  background:var(--gold);
+  opacity:.65;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+  padding:0 12px 18px;
+}
 .card{
-  position:relative;overflow:hidden;
-  background:linear-gradient(145deg,#ffffff28,#ffffff0c);
-  border:1px solid #ffffff35;border-radius:21px;
-  padding:14px 10px 11px;text-align:center;
-  box-shadow:0 12px 25px #0002;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));
+  border:1px solid var(--glass-border);
+  border-radius:25px;
+  padding:14px 10px 11px;
+  text-align:center;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.12),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  transition:transform .3s var(--ease-ios),box-shadow .3s ease;
 }
+.card:active{transform:scale(.985)}
 .card .tag{
-  position:absolute;top:9px;left:8px;
-  background:var(--gold);color:var(--green);
-  padding:5px 7px;border-radius:6px;font-size:8px;font-weight:900;
+  position:absolute;
+  top:9px;
+  left:8px;
+  background:var(--cream);
+  color:var(--green);
+  padding:5px 7px;
+  border-radius:6px;
+  font-size:8px;
+  font-weight:900;
 }
-.card h3{font:16px/1.2 Georgia,serif;min-height:38px;margin:8px 0 5px}
-.card p{color:var(--muted);font-size:10px;min-height:29px;margin:0}
-.price{font:21px Georgia,serif;margin:9px 0}
+.card h3{
+  font:16px/1.2 Georgia,serif;
+  min-height:38px;
+  margin:8px 0 5px;
+  color:var(--cream);
+}
+.card p{
+  color:var(--muted);
+  font-size:10px;
+  min-height:29px;
+  margin:0;
+}
+.price{
+  font:21px Georgia,serif;
+  margin:9px 0;
+  color:var(--cream);
+}
 .add{
-  width:100%;padding:12px 5px;border-radius:12px;
-  background:white;color:var(--green);font-size:12px;font-weight:900;
+  width:100%;
+  padding:13px 5px;
+  border-radius:15px;
+  background:var(--cream);
+  color:var(--green);
+  font-size:12px;
+  font-weight:900;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
 }
-.drink{height:123px;display:flex;align-items:end;justify-content:center;padding-bottom:7px}
+
+/* ORIGINAL DRINK ILLUSTRATIONS — PRESERVED */
+.drink{
+  height:123px;
+  display:flex;
+  align-items:end;
+  justify-content:center;
+  padding-bottom:7px;
+  transition:transform .35s var(--ease-ios);
+}
+.card:active .drink{transform:scale(1.035)}
 .cup{
-  position:relative;width:78px;height:100px;
-  border:2px solid #ffffffbd;border-top:5px solid #ffffffdc;
+  position:relative;
+  width:78px;
+  height:100px;
+  border:2px solid #ffffffbd;
+  border-top:5px solid #ffffffdc;
   border-radius:7px 7px 20px 20px;
   background:#ffffff18;
   box-shadow:inset 5px 0 8px #ffffff40,0 14px 18px #0005;
   overflow:visible;
 }
 .cup:after{
-  content:"";position:absolute;left:8px;top:9px;
-  width:7px;height:70%;border-radius:10px;
-  background:#ffffff40;filter:blur(2px);
+  content:"";
+  position:absolute;
+  left:8px;
+  top:9px;
+  width:7px;
+  height:70%;
+  border-radius:10px;
+  background:#ffffff40;
+  filter:blur(2px);
 }
 .liquid{
-  position:absolute;left:3px;right:3px;bottom:3px;
-  height:84%;border-radius:3px 3px 15px 15px;
+  position:absolute;
+  left:3px;
+  right:3px;
+  bottom:3px;
+  height:84%;
+  border-radius:3px 3px 15px 15px;
   background:linear-gradient(#fff0d6 0 25%,#e77823 25%);
 }
 .cup.green .liquid{background:linear-gradient(#fff0d6 0 25%,#75933f 25%)}
@@ -124,94 +328,281 @@ header{text-align:center;padding:22px 16px 12px}
 .cup.pumpkinlatte .liquid{background:linear-gradient(#f8ead8 0 20%,#b67a46 20% 42%,#f39835 42% 73%,#f3dec2 73%)}
 .cup.kuvanovino .liquid{background:linear-gradient(#9b3337,#661d25)}
 .orange{
-  position:absolute;z-index:3;right:-12px;top:8px;
-  width:29px;height:29px;border:4px solid #b97536;
-  border-radius:50%;background:#d5a35c;
+  position:absolute;
+  z-index:3;
+  right:-12px;
+  top:8px;
+  width:29px;
+  height:29px;
+  border:4px solid #b97536;
+  border-radius:50%;
+  background:#d5a35c;
   box-shadow:inset 0 0 0 2px #e9c58c;
 }
+
+/* PANELS AND CART */
 .panel{
-  margin:12px;padding:19px 16px;
-  border-radius:21px;border:1px solid var(--line);
-  background:linear-gradient(145deg,#ffffff24,#ffffff0b);
+  margin:12px;
+  padding:19px 16px;
+  border-radius:25px;
+  border:1px solid var(--glass-border);
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  box-shadow:0 12px 35px rgba(0,0,0,.1);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
 }
 .panel h2{font:23px Georgia,serif;margin:0 0 15px}
 .panel p{color:var(--muted);font-size:12px;line-height:1.6}
-.cart-line{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}
+.cart-line{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  padding:15px 0;
+}
 .cart-info{flex:1;min-width:0}
 .cart-info strong{font-size:13px}
-.cart-info small{display:block;color:var(--muted);margin-top:5px;font-size:10px}
-.quantity{display:flex;align-items:center;gap:8px}
-.quantity button{background:#ffffff25;color:white;border-radius:9px;width:29px;height:29px;font-size:19px}
-.cart-cost{min-width:65px;text-align:right;font-size:12px;font-weight:800}
-.total{display:flex;justify-content:space-between;align-items:center;padding-top:17px;font:21px Georgia,serif}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.option{
-  background:#ffffff19;color:white;border:1px solid #ffffff35;
-  padding:13px 8px;border-radius:12px;font-size:12px;font-weight:800;
+.cart-info small{
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+  font-size:10px;
 }
-.option.active{background:white;color:var(--green)}
+.quantity{display:flex;align-items:center;gap:8px}
+.quantity button{
+  background:rgba(255,255,255,.13);
+  color:var(--cream);
+  border-radius:11px;
+  width:33px;
+  height:33px;
+  font-size:19px;
+}
+.cart-cost{min-width:65px;text-align:right;font-size:12px;font-weight:800}
+.total{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:17px;
+  font:21px Georgia,serif;
+}
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin:12px 0;
+}
+.option{
+  background:rgba(255,255,255,.08);
+  color:var(--cream);
+  border:1px solid var(--glass-border);
+  padding:13px 8px;
+  border-radius:15px;
+  font-size:12px;
+  font-weight:800;
+}
+.option.active{background:var(--cream);color:var(--green)}
 .field{
-  width:100%;background:white;color:var(--green);
-  border:0;border-radius:12px;padding:14px;margin:7px 0 12px;
+  width:100%;
+  background:#FFFDF8;
+  color:var(--green);
+  border:0;
+  border-radius:16px;
+  padding:16px;
+  margin:7px 0 12px;
 }
 .primary{
-  width:100%;background:var(--gold);color:var(--green);
-  padding:16px;border-radius:13px;font-weight:900;font-size:14px;
+  width:100%;
+  background:var(--cream);
+  color:var(--green);
+  padding:17px;
+  border-radius:17px;
+  font-weight:900;
+  font-size:14px;
+  box-shadow:0 8px 22px rgba(0,0,0,.13);
 }
 .secondary{
-  background:#ffffff20;color:white;border:1px solid #ffffff40;
-  border-radius:12px;padding:12px 16px;font-weight:800;
+  background:#ffffff20;
+  color:var(--cream);
+  border:1px solid #ffffff40;
+  border-radius:12px;
+  padding:12px 16px;
+  font-weight:800;
 }
 .note{font-size:11px;color:var(--muted);line-height:1.6}
 .empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+
+/* FLOATING CART SHORTCUT */
+.floating-cart{
+  display:none;
+  position:fixed;
+  z-index:29;
+  left:12px;
+  right:12px;
+  bottom:calc(91px + env(safe-area-inset-bottom));
+  max-width:576px;
+  margin:auto;
+  padding:13px 17px;
+  border-radius:18px;
+  background:var(--cream);
+  color:var(--green);
+  box-shadow:0 12px 35px rgba(0,0,0,.25);
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-weight:900;
+  font-size:13px;
+}
+.floating-cart.show{display:flex}
+.floating-cart small{display:block;font-size:10px;opacity:.7;margin-top:3px}
+
+/* FLOATING NAVIGATION */
 .bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;z-index:30;
-  background:#032b1cf7;backdrop-filter:blur(18px);
-  border-top:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(4,1fr);
-  padding:10px 6px calc(10px + env(safe-area-inset-bottom));
+  position:fixed;
+  bottom:calc(10px + env(safe-area-inset-bottom));
+  left:12px;
+  right:12px;
+  z-index:30;
+  width:auto;
+  max-width:576px;
+  margin:auto;
+  background:rgba(31,55,40,.88);
+  backdrop-filter:blur(30px) saturate(160%);
+  -webkit-backdrop-filter:blur(30px) saturate(160%);
+  border:1px solid rgba(248,233,201,.22);
+  border-radius:25px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:9px 6px;
+  box-shadow:0 12px 35px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.1);
 }
 .bottom-nav button{
-  background:none;color:#ffffffa0;padding:8px 2px;
-  font-size:10px;font-weight:800;
+  background:none;
+  color:rgba(248,233,201,.55);
+  padding:9px 2px;
+  font-size:10px;
+  font-weight:800;
+  border-radius:17px;
 }
-.bottom-nav button span{display:block;font-size:22px;margin-bottom:4px}
-.bottom-nav button.active{color:var(--gold)}
+.bottom-nav button span{
+  display:block;
+  font-size:22px;
+  margin-bottom:4px;
+  transition:transform .3s var(--ease-ios);
+}
+.bottom-nav button.active{
+  color:var(--cream);
+  background:rgba(248,233,201,.12);
+}
+.bottom-nav button.active span{transform:translateY(-2px) scale(1.08)}
 .view{display:none}
 .view.active{display:block}
-.reward-stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0}
-.stamp{
-  aspect-ratio:1;border:1px dashed var(--gold);
-  border-radius:50%;display:grid;place-items:center;
-  font-size:22px;color:var(--gold);
+
+/* REWARDS */
+.reward-stamps{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  margin:22px 0;
 }
-.stamp.filled{background:var(--gold);color:var(--green)}
+.stamp{
+  aspect-ratio:1;
+  border:1px dashed var(--cream);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  color:var(--cream);
+  transition:transform .3s var(--ease-ios),background .3s ease;
+}
+.stamp.filled{background:var(--cream);color:var(--green)}
 .order-card{padding:14px 0;border-bottom:1px solid var(--line)}
 .order-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .status{font-size:10px;border-radius:8px;padding:7px;background:#ffffff25}
 .order-card small{color:var(--muted)}
+
+/* PRODUCT BOTTOM SHEET */
 .modal{
-  display:none;position:fixed;inset:0;z-index:50;
-  background:#000b;align-items:flex-end;justify-content:center;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+  align-items:flex-end;
+  justify-content:center;
 }
 .modal.show{display:flex}
 .modal-box{
-  width:100%;max-width:600px;max-height:90vh;overflow-y:auto;
-  background:linear-gradient(145deg,#0b5437,#032b1c);
-  border-radius:25px 25px 0 0;padding:22px 18px calc(25px + env(safe-area-inset-bottom));
-  border:1px solid #ffffff30;
+  width:100%;
+  max-width:600px;
+  max-height:90vh;
+  overflow-y:auto;
+  background:linear-gradient(155deg,#294B36,#172D21);
+  border-radius:30px 30px 0 0;
+  padding:22px 18px calc(25px + env(safe-area-inset-bottom));
+  border:1px solid var(--glass-border);
+  box-shadow:0 -15px 55px rgba(0,0,0,.25);
+}
+.modal.show .modal-box{animation:iosSheet .42s var(--ease-ios)}
+@keyframes iosSheet{
+  from{transform:translateY(100%);opacity:.7}
+  to{transform:translateY(0);opacity:1}
 }
 .modal-head{display:flex;justify-content:space-between;align-items:center}
 .modal-head h2{font:25px Georgia,serif;margin:0}
-.close{background:#ffffff20;color:white;border-radius:50%;width:35px;height:35px;font-size:20px}
+.close{
+  background:rgba(255,255,255,.12);
+  color:var(--cream);
+  border-radius:50%;
+  width:35px;
+  height:35px;
+  font-size:20px;
+}
 .modal-price{font:23px Georgia,serif;color:var(--gold);margin:12px 0}
 .label{font-size:12px;color:var(--gold);font-weight:800;margin-top:18px}
-.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+.toggle-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
 .toggle-row input{width:19px;height:19px;accent-color:var(--gold)}
-.message{margin:12px;padding:14px;border-radius:12px;display:none;font-size:12px}
-.message.show{display:block;background:#fff0d8;color:#503414}
-footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:10px;line-height:1.9}
+.message{
+  margin:12px;
+  padding:14px;
+  border-radius:17px;
+  display:none;
+  font-size:12px;
+}
+.message.show{
+  display:block;
+  background:#fff0d8;
+  color:#503414;
+  animation:messageAppear .3s ease;
+}
+@keyframes messageAppear{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+footer{
+  text-align:center;
+  padding:25px 15px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.9;
+}
 footer strong{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
 </style>
 </head>
 
@@ -263,7 +654,7 @@ footer strong{color:var(--gold)}
     </div>
   </div>
 
-  <div class="panel">
+  <div class="panel" id="checkoutPanel">
     <h2 id="pickupHeading">Pickup Time</h2>
     <p id="pickupDescription">Choose when you would like to collect your drinks.</p>
 
@@ -292,7 +683,7 @@ footer strong{color:var(--gold)}
   <div class="panel">
     <h2 id="locationHeading">Find Us</h2>
     <p>📍 Savski trg 1a, Belgrade, Serbia</p>
-    <button class="primary" onclick="openDirections()">GET DIRECTIONS</button>
+    <button id="directionsButton" class="primary" onclick="openDirections()">GET DIRECTIONS</button>
   </div>
 </div>
 
@@ -357,6 +748,14 @@ footer strong{color:var(--gold)}
 
 </div>
 
+<button id="floatingCart" class="floating-cart" onclick="goToCart()" aria-label="View your order">
+  <span>
+    <span id="floatingCartLabel">VIEW YOUR ORDER</span>
+    <small id="floatingCartCount">0 drinks</small>
+  </span>
+  <strong id="floatingCartTotal">0 RSD →</strong>
+</button>
+
 <nav class="bottom-nav">
   <button id="nav-menu" class="active" onclick="showView('menu')">
     <span>☕</span><b id="navMenuText">MENU</b>
@@ -373,10 +772,10 @@ footer strong{color:var(--gold)}
 </nav>
 
 <div id="productModal" class="modal" onclick="closeModalOutside(event)">
-  <div class="modal-box">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalName">
     <div class="modal-head">
       <h2 id="modalName">Drink</h2>
-      <button class="close" onclick="closeModal()">×</button>
+      <button class="close" onclick="closeModal()" aria-label="Close">×</button>
     </div>
 
     <div id="modalPrice" class="modal-price">0 RSD</div>
@@ -425,18 +824,57 @@ footer strong{color:var(--gold)}
 <script>
 "use strict";
 
-const tg = window.Telegram?.WebApp || null;
-const $ = id => document.getElementById(id);
+const tg=window.Telegram?.WebApp||null;
+const $=id=>document.getElementById(id);
 
-try {
+try{
   tg?.ready();
   tg?.expand();
   tg?.disableVerticalSwipes?.();
-} catch(e) {}
+}catch(e){}
 
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Savski+trg+1a+Belgrade";
+/* HAPTICS */
+const HAPTICS={
+  light(){
+    try{tg?.HapticFeedback?.impactOccurred("light")}catch(e){}
+  },
+  medium(){
+    try{tg?.HapticFeedback?.impactOccurred("medium")}catch(e){}
+  },
+  selection(){
+    try{tg?.HapticFeedback?.selectionChanged()}catch(e){}
+  },
+  success(){
+    try{tg?.HapticFeedback?.notificationOccurred("success")}catch(e){}
+  },
+  error(){
+    try{tg?.HapticFeedback?.notificationOccurred("error")}catch(e){}
+  }
+};
 
-const TEXT = {
+document.addEventListener("click",event=>{
+  const button=event.target.closest("button");
+  if(button&&!button.disabled)HAPTICS.light();
+});
+
+document.addEventListener("change",event=>{
+  if(event.target.matches("select,input[type='checkbox']")){
+    HAPTICS.selection();
+  }
+});
+
+let lastScrollSection=-1;
+window.addEventListener("scroll",()=>{
+  const section=Math.floor(window.scrollY/450);
+  if(section!==lastScrollSection&&lastScrollSection!==-1){
+    HAPTICS.selection();
+  }
+  lastScrollSection=section;
+},{passive:true});
+
+const MAPS_URL="https://www.google.com/maps/search/?api=1&query=Savski+trg+1a+Belgrade";
+
+const TEXT={
   en:{
     welcome:"Welcome to TAKE AWAY",
     welcomeSub:"Discover your new favorite drink.",
@@ -451,22 +889,24 @@ const TEXT = {
     rewardDesc:"Every 10th drink is on us.",
     rewardExplain:"Collect stamps with completed orders. Your rewards are linked to your Telegram account.",
     useReward:"USE MY FREE DRINK",
-    free:"FREE DRINKS",add:"ADD",
-    addOrder:"ADD TO ORDER",
+    free:"FREE DRINKS",add:"ADD",addOrder:"ADD TO ORDER",
     temp:"TEMPERATURE",hot:"HOT",iced:"ICED",
     boba:"Add Boba +100 RSD",
     extra:"Extra Espresso Shot +150 RSD",
     syrup:"SYRUP · FREE",quantity:"QUANTITY",
     totalOrders:"Total orders",totalDrinks:"Drinks enjoyed",
     navMenu:"MENU",navOrders:"ORDERS",navRewards:"REWARDS",navProfile:"PROFILE",
-    empty:"Your cart is empty.",
-    noOrders:"No orders yet.",
+    empty:"Your cart is empty.",noOrders:"No orders yet.",
     success:"Order placed successfully!",
     telegram:"Please open TAKE AWAY inside Telegram to place orders.",
     loading:"Loading...",
     rewardApplied:"Free drink reward selected",
     rewardUnavailable:"No free drinks available yet.",
-    error:"Something went wrong. Please try again."
+    error:"Something went wrong. Please try again.",
+    viewCart:"VIEW YOUR ORDER",drinks:"drinks",
+    maxOrder:"Maximum 30 drinks per order.",
+    rewardSingle:"A free reward must be one drink.",
+    noPickup:"No pickup times available today"
   },
   sr:{
     welcome:"Dobro došli u TAKE AWAY",
@@ -482,22 +922,24 @@ const TEXT = {
     rewardDesc:"Svako 10. piće je besplatno.",
     rewardExplain:"Sakupljajte pečate za završene porudžbine. Nagrade su povezane sa Telegram nalogom.",
     useReward:"ISKORISTI BESPLATNO PIĆE",
-    free:"BESPLATNIH PIĆA",add:"DODAJ",
-    addOrder:"DODAJ U PORUDŽBINU",
+    free:"BESPLATNIH PIĆA",add:"DODAJ",addOrder:"DODAJ U PORUDŽBINU",
     temp:"TEMPERATURA",hot:"TOPLO",iced:"HLADNO",
     boba:"Dodaj bobu +100 RSD",
     extra:"Dodatni espresso +150 RSD",
     syrup:"SIRUP · BESPLATNO",quantity:"KOLIČINA",
     totalOrders:"Ukupno porudžbina",totalDrinks:"Popijenih pića",
     navMenu:"MENI",navOrders:"PORUDŽBINE",navRewards:"NAGRADE",navProfile:"PROFIL",
-    empty:"Korpa je prazna.",
-    noOrders:"Još nema porudžbina.",
+    empty:"Korpa je prazna.",noOrders:"Još nema porudžbina.",
     success:"Porudžbina je uspešno poslata!",
     telegram:"Otvorite TAKE AWAY u Telegramu da biste poručili.",
     loading:"Učitavanje...",
     rewardApplied:"Besplatno piće je izabrano",
     rewardUnavailable:"Još nemate besplatnih pića.",
-    error:"Došlo je do greške. Pokušajte ponovo."
+    error:"Došlo je do greške. Pokušajte ponovo.",
+    viewCart:"POGLEDAJ PORUDŽBINU",drinks:"pića",
+    maxOrder:"Najviše 30 pića po porudžbini.",
+    rewardSingle:"Besplatna nagrada važi za jedno piće.",
+    noPickup:"Danas nema dostupnih termina"
   },
   ru:{
     welcome:"Добро пожаловать в TAKE AWAY",
@@ -521,18 +963,21 @@ const TEXT = {
     syrup:"СИРОП · БЕСПЛАТНО",quantity:"КОЛИЧЕСТВО",
     totalOrders:"Всего заказов",totalDrinks:"Выпито напитков",
     navMenu:"МЕНЮ",navOrders:"ЗАКАЗЫ",navRewards:"БОНУСЫ",navProfile:"ПРОФИЛЬ",
-    empty:"Корзина пуста.",
-    noOrders:"Заказов пока нет.",
+    empty:"Корзина пуста.",noOrders:"Заказов пока нет.",
     success:"Заказ успешно оформлен!",
     telegram:"Откройте TAKE AWAY внутри Telegram для заказа.",
     loading:"Загрузка...",
     rewardApplied:"Бесплатный напиток выбран",
     rewardUnavailable:"Пока нет бесплатных напитков.",
-    error:"Произошла ошибка. Попробуйте снова."
+    error:"Произошла ошибка. Попробуйте снова.",
+    viewCart:"ПОСМОТРЕТЬ ЗАКАЗ",drinks:"напитков",
+    maxOrder:"Максимум 30 напитков в заказе.",
+    rewardSingle:"Бесплатный бонус действует на один напиток.",
+    noPickup:"Сегодня нет доступного времени"
   }
 };
 
-const DESCRIPTIONS = {
+const DESCRIPTIONS={
   thai:"Authentic Thai tea with creamy milk",
   green:"Fragrant Thai green tea with milk",
   espresso:"Rich, intense espresso",
@@ -550,7 +995,7 @@ const DESCRIPTIONS = {
   kuvanovino:"Warm spiced mulled wine"
 };
 
-const FALLBACK_MENU = [
+const FALLBACK_MENU=[
   {id:"thai",name:"Classic Thai Milk Tea",price:450,category:"tea",boba:true,temperature:true},
   {id:"green",name:"Thai Green Milk Tea",price:450,category:"tea",boba:true,temperature:true},
   {id:"espresso",name:"Espresso",price:200,category:"coffee"},
@@ -568,7 +1013,7 @@ const FALLBACK_MENU = [
   {id:"kuvanovino",name:"Kuvano Vino",price:400,category:"special",tag:"WINTER SPECIAL"}
 ];
 
-const EXTRA_IDS = [
+const EXTRA_IDS=[
   "espresso","americano","cappuccino","latte",
   "flatwhite","americanocream","tonic","bumble",
   "pumpkinlatte","dirtymatcha"
@@ -576,6 +1021,7 @@ const EXTRA_IDS = [
 
 let language="en";
 let category="tea";
+let currentView="menu";
 let menu=[];
 let cart=[];
 let selectedProduct=null;
@@ -590,22 +1036,17 @@ let sendingOrder=false;
 const tr=()=>TEXT[language];
 const getProduct=id=>menu.find(p=>p.id===id);
 const money=n=>`${Math.round(n)} RSD`;
+const cartQuantity=()=>cart.reduce((sum,item)=>sum+Number(item.qty||0),0);
 
 function escapeHTML(value){
   return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
   })[c]);
 }
 
 function apiData(extra={}){
-  return {
-    initData:tg?.initData||"",
-    ...extra
-  };
+  return {initData:tg?.initData||"",...extra};
 }
 
 async function apiPost(path,data={}){
@@ -615,101 +1056,72 @@ async function apiPost(path,data={}){
     body:JSON.stringify(apiData(data)),
     cache:"no-store"
   });
-
   const result=await response.json();
-
-  if(!response.ok){
-    throw new Error(result.error||"Request failed");
-  }
-
+  if(!response.ok)throw new Error(result.error||"Request failed");
   return result;
 }
 
 function saveCart(){
-  try{
-    localStorage.setItem("takeaway_cart_v2",JSON.stringify(cart));
-  }catch(e){}
+  try{localStorage.setItem("takeaway_cart_v2",JSON.stringify(cart))}catch(e){}
 }
 
 function restoreCart(){
   try{
     const saved=JSON.parse(localStorage.getItem("takeaway_cart_v2")||"[]");
     cart=Array.isArray(saved)?saved.filter(x=>x&&x.id&&Number(x.qty)>0):[];
-  }catch(e){
-    cart=[];
-  }
+    cart=cart.map(x=>({...x,qty:Math.max(1,Math.min(10,Number(x.qty)||1))}));
+  }catch(e){cart=[]}
 }
 
 function setLanguage(lang){
   if(!TEXT[lang])return;
-
   language=lang;
-
-  try{
-    localStorage.setItem("takeaway_language",lang);
-  }catch(e){}
+  document.documentElement.lang=lang;
+  try{localStorage.setItem("takeaway_language",lang)}catch(e){}
 
   ["en","sr","ru"].forEach(code=>{
     $("lang-"+code).classList.toggle("active",code===lang);
   });
 
   const t=tr();
-
   const labels={
-    welcome:t.welcome,
-    welcomeSub:t.welcomeSub,
-    "cat-tea":t.tea,
-    "cat-coffee":t.coffee,
-    "cat-special":t.special,
-    cartHeading:t.cart,
-    pickupHeading:t.pickup,
-    pickupDescription:t.pickupDesc,
-    pickupAsap:t.asap,
-    pickupExact:t.choose,
-    pickupNote:t.pickupNote,
-    orderButton:t.order,
-    paymentNote:t.pay,
-    locationHeading:t.location,
-    ordersHeading:t.orders,
-    rewardsHeading:t.rewards,
-    rewardsDescription:t.rewardDesc,
-    rewardExplanation:t.rewardExplain,
+    welcome:t.welcome,welcomeSub:t.welcomeSub,
+    "cat-tea":t.tea,"cat-coffee":t.coffee,"cat-special":t.special,
+    cartHeading:t.cart,pickupHeading:t.pickup,
+    pickupDescription:t.pickupDesc,pickupAsap:t.asap,
+    pickupExact:t.choose,pickupNote:t.pickupNote,
+    orderButton:t.order,paymentNote:t.pay,
+    locationHeading:t.location,directionsButton:t.directions,
+    ordersHeading:t.orders,rewardsHeading:t.rewards,
+    rewardsDescription:t.rewardDesc,rewardExplanation:t.rewardExplain,
     useRewardButton:t.useReward,
-    profileOrdersLabel:t.totalOrders,
-    profileDrinksLabel:t.totalDrinks,
-    navMenuText:t.navMenu,
-    navOrdersText:t.navOrders,
-    navRewardsText:t.navRewards,
-    navProfileText:t.navProfile,
-    temperatureLabel:t.temp,
-    hotButton:t.hot,
-    icedButton:t.iced,
-    bobaLabel:t.boba,
-    extraLabel:t.extra,
-    syrupLabel:t.syrup,
-    quantityLabel:t.quantity
+    profileOrdersLabel:t.totalOrders,profileDrinksLabel:t.totalDrinks,
+    navMenuText:t.navMenu,navOrdersText:t.navOrders,
+    navRewardsText:t.navRewards,navProfileText:t.navProfile,
+    temperatureLabel:t.temp,hotButton:t.hot,icedButton:t.iced,
+    bobaLabel:t.boba,extraLabel:t.extra,
+    syrupLabel:t.syrup,quantityLabel:t.quantity,
+    floatingCartLabel:t.viewCart
   };
-
   for(const [id,value] of Object.entries(labels)){
     if($(id))$(id).textContent=value;
   }
-
   $("categoryTitle").textContent=t[category];
-
   renderProducts();
   renderCart();
   renderRewards();
   updateModalPrice();
+  populatePickupTimes();
 }
 
 function showView(view){
+  currentView=view;
   ["menu","orders","rewards","profile"].forEach(name=>{
     $(name+"View").classList.toggle("active",name===view);
     $("nav-"+name).classList.toggle("active",name===view);
   });
-
+  updateFloatingCart();
   window.scrollTo({top:0,behavior:"smooth"});
-
   if(view==="orders")loadOrders();
   if(view==="rewards")loadRewards();
   if(view==="profile")loadProfile();
@@ -717,32 +1129,22 @@ function showView(view){
 
 function showCategory(name){
   category=name;
-
   ["tea","coffee","special"].forEach(c=>{
     $("cat-"+c).classList.toggle("active",c===name);
   });
-
   $("categoryTitle").textContent=tr()[name];
   renderProducts();
 }
 
 function drinkVisual(id){
   const cupClass={
-    thai:"",
-    green:"green",
-    espresso:"espresso",
-    americano:"americano",
-    cappuccino:"cappuccino",
-    latte:"latte",
-    flatwhite:"flatwhite",
-    americanocream:"americanocream",
-    tonic:"tonic",
-    bumble:"bumble",
-    strawberrymatcha:"strawberrymatcha",
-    matchalatte:"matchalatte",
-    dirtymatcha:"dirtymatcha",
-    pumpkinlatte:"pumpkinlatte",
-    kuvanovino:"kuvanovino"
+    thai:"",green:"green",espresso:"espresso",
+    americano:"americano",cappuccino:"cappuccino",
+    latte:"latte",flatwhite:"flatwhite",
+    americanocream:"americanocream",tonic:"tonic",
+    bumble:"bumble",strawberrymatcha:"strawberrymatcha",
+    matchalatte:"matchalatte",dirtymatcha:"dirtymatcha",
+    pumpkinlatte:"pumpkinlatte",kuvanovino:"kuvanovino"
   }[id]||"";
 
   return `
@@ -757,7 +1159,6 @@ function drinkVisual(id){
 
 function renderProducts(){
   const items=menu.filter(p=>p.category===category);
-
   $("products").innerHTML=items.map(p=>`
     <div class="card">
       ${p.tag?`<div class="tag">${escapeHTML(p.tag)}</div>`:""}
@@ -775,18 +1176,15 @@ function renderProducts(){
 function openProduct(id){
   const p=getProduct(id);
   if(!p)return;
-
   selectedProduct=p;
   selectedTemperature="hot";
   modalQuantity=1;
 
   $("modalName").textContent=p.name;
   $("modalQuantity").textContent="1";
-
   $("bobaCheckbox").checked=false;
   $("extraCheckbox").checked=false;
   $("syrupSelect").value="";
-
   $("temperatureSection").style.display=p.temperature?"block":"none";
   $("bobaSection").style.display=p.boba?"flex":"none";
   $("extraSection").style.display=EXTRA_IDS.includes(id)?"flex":"none";
@@ -794,7 +1192,6 @@ function openProduct(id){
 
   selectTemperature("hot");
   updateModalPrice();
-
   $("productModal").classList.add("show");
   document.body.style.overflow="hidden";
 }
@@ -810,31 +1207,23 @@ function closeModalOutside(event){
 
 function selectTemperature(temp){
   selectedTemperature=temp;
-
   $("hotButton").classList.toggle("active",temp==="hot");
   $("icedButton").classList.toggle("active",temp==="iced");
-
   updateModalPrice();
 }
 
 function changeModalQuantity(delta){
-  modalQuantity=Math.max(1,Math.min(30,modalQuantity+delta));
+  modalQuantity=Math.max(1,Math.min(10,modalQuantity+delta));
   $("modalQuantity").textContent=modalQuantity;
   updateModalPrice();
 }
 
 function updateModalPrice(){
   if(!selectedProduct)return;
-
   let price=Number(selectedProduct.price);
-
-  if(selectedTemperature==="iced"){
-    price+=Number(selectedProduct.iced_surcharge||0);
-  }
-
+  if(selectedTemperature==="iced")price+=Number(selectedProduct.iced_surcharge||0);
   if($("bobaCheckbox").checked)price+=100;
   if($("extraCheckbox").checked)price+=150;
-
   $("modalPrice").textContent=money(price*modalQuantity);
   $("addToCartButton").textContent=`${tr().addOrder} · ${money(price*modalQuantity)}`;
 }
@@ -842,46 +1231,49 @@ function updateModalPrice(){
 function addToCart(){
   if(!selectedProduct)return;
 
+  if(cartQuantity()+modalQuantity>30){
+    showMessage(tr().maxOrder);
+    return;
+  }
+
   const item={
     id:selectedProduct.id,
     qty:modalQuantity,
     temperature:selectedProduct.temperature?selectedTemperature:null,
     boba:Boolean(selectedProduct.boba&&$("bobaCheckbox").checked),
-    extra_shot:Boolean(
-      EXTRA_IDS.includes(selectedProduct.id)&&$("extraCheckbox").checked
-    ),
-    syrup:EXTRA_IDS.includes(selectedProduct.id)?
-      ($("syrupSelect").value||null):null
+    extra_shot:Boolean(EXTRA_IDS.includes(selectedProduct.id)&&$("extraCheckbox").checked),
+    syrup:EXTRA_IDS.includes(selectedProduct.id)?($("syrupSelect").value||null):null
   };
 
   const existing=cart.find(x=>
-    x.id===item.id &&
-    x.temperature===item.temperature &&
-    x.boba===item.boba &&
-    x.extra_shot===item.extra_shot &&
+    x.id===item.id&&
+    x.temperature===item.temperature&&
+    x.boba===item.boba&&
+    x.extra_shot===item.extra_shot&&
     x.syrup===item.syrup
   );
 
   if(existing){
-    existing.qty=Math.min(30,existing.qty+item.qty);
+    if(existing.qty+item.qty>10){
+      showMessage("Maximum 10 drinks per item.");
+      return;
+    }
+    existing.qty+=item.qty;
   }else{
     cart.push(item);
   }
 
   rewardCartIndex=null;
   rewardMode=false;
-
   saveCart();
   renderCart();
   closeModal();
-
-  tg?.HapticFeedback?.notificationOccurred?.("success");
+  HAPTICS.medium();
 }
 
 function unitPrice(item){
   const p=getProduct(item.id);
   if(!p)return 0;
-
   return Number(p.price)+
     (item.temperature==="iced"?Number(p.iced_surcharge||0):0)+
     (item.boba?100:0)+
@@ -889,14 +1281,13 @@ function unitPrice(item){
 }
 
 function linePrice(item,index){
-  let total=unitPrice(item)*item.qty;
-
+  const p=getProduct(item.id);
+  const base=Number(p?.price||0);
+  const unit=unitPrice(item);
   if(index===rewardCartIndex){
-    const p=getProduct(item.id);
-    total-=Number(p?.price||0);
+    return Math.max(0,unit-base);
   }
-
-  return Math.max(0,total);
+  return unit*item.qty;
 }
 
 function cartTotal(){
@@ -905,13 +1296,24 @@ function cartTotal(){
 
 function itemDescription(item){
   const parts=[];
-
   if(item.temperature)parts.push(item.temperature);
   if(item.boba)parts.push("Boba");
   if(item.extra_shot)parts.push("Extra shot");
   if(item.syrup)parts.push(item.syrup.replace("_"," "));
-
   return parts.join(" · ");
+}
+
+function updateFloatingCart(){
+  const floating=$("floatingCart");
+  const quantity=cartQuantity();
+  floating.classList.toggle("show",quantity>0&&currentView==="menu");
+  $("floatingCartCount").textContent=`${quantity} ${tr().drinks}`;
+  $("floatingCartTotal").textContent=`${money(cartTotal())} →`;
+}
+
+function goToCart(){
+  if(currentView!=="menu")showView("menu");
+  $("cartPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function renderCart(){
@@ -921,19 +1323,32 @@ function renderCart(){
     container.innerHTML=`<div class="empty">${tr().empty}</div>`;
     $("cartTotal").style.display="none";
     $("orderButton").disabled=true;
+    updateFloatingCart();
     return;
+  }
+
+  if(rewardCartIndex!==null&&
+     (!cart[rewardCartIndex]||cart[rewardCartIndex].qty!==1)){
+    rewardCartIndex=null;
+  }
+
+  if(rewardMode&&rewardCartIndex===null&&rewards.free_drinks>0){
+    const index=cart.findIndex(item=>item.qty===1);
+    if(index!==-1){
+      rewardCartIndex=index;
+      rewardMode=false;
+    }
   }
 
   container.innerHTML=cart.map((item,index)=>{
     const p=getProduct(item.id);
-
     return `
       <div class="cart-line">
         <div class="cart-info">
           <strong>${escapeHTML(p?.name||item.id)}</strong>
           <small>${escapeHTML(itemDescription(item))}</small>
           ${index===rewardCartIndex?
-            `<small style="color:var(--gold)">✦ ${tr().rewardApplied}</small>`:""}
+            `<small style="color:var(--gold)">✦ ${escapeHTML(tr().rewardApplied)}</small>`:""}
         </div>
         <div class="quantity">
           <button onclick="changeCartQuantity(${index},-1)">−</button>
@@ -947,96 +1362,78 @@ function renderCart(){
 
   $("cartTotal").style.display="flex";
   $("totalValue").textContent=money(cartTotal());
-  $("orderButton").disabled=sendingOrder;
-
-  if(rewardMode&&rewardCartIndex===null&&rewards.free_drinks>0){
-    rewardCartIndex=0;
-    rewardMode=false;
-    renderCart();
-  }
+  $("orderButton").disabled=sendingOrder||cartQuantity()>30;
+  updateFloatingCart();
 }
 
 function changeCartQuantity(index,delta){
   if(!cart[index])return;
+  if(delta>0&&cartQuantity()>=30){
+    showMessage(tr().maxOrder);
+    return;
+  }
 
   cart[index].qty+=delta;
 
   if(cart[index].qty<=0){
     cart.splice(index,1);
+    if(rewardCartIndex===index)rewardCartIndex=null;
+    else if(rewardCartIndex!==null&&index<rewardCartIndex)rewardCartIndex--;
   }else{
-    cart[index].qty=Math.min(cart[index].qty,30);
-  }
-
-  if(rewardCartIndex!==null){
-    if(index===rewardCartIndex&&delta<0&&
-       !cart[index]){
-      rewardCartIndex=null;
-    }else if(index<rewardCartIndex&&delta<0){
-      rewardCartIndex=null;
-    }
+    cart[index].qty=Math.min(cart[index].qty,10);
+    if(rewardCartIndex===index&&cart[index].qty!==1)rewardCartIndex=null;
   }
 
   if(!cart.length)rewardCartIndex=null;
-
   saveCart();
   renderCart();
 }
 
 function setPickupMode(mode){
   pickupMode=mode;
-
   $("pickupAsap").classList.toggle("active",mode==="asap");
   $("pickupExact").classList.toggle("active",mode==="exact");
   $("exactTimeBox").style.display=mode==="exact"?"block":"none";
-
   if(mode==="exact")populatePickupTimes();
 }
 
 function localDateTime(date){
   const pad=n=>String(n).padStart(2,"0");
-
   return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:00`;
 }
 
 function populatePickupTimes(){
   const select=$("pickupTime");
   const now=new Date();
-
   select.innerHTML="";
 
   const first=new Date(now.getTime()+15*60000);
   first.setMinutes(Math.ceil(first.getMinutes()/5)*5,0,0);
 
   const end=new Date(now);
-  end.setHours(18,0,0,0);
+  end.setHours(17,0,0,0);
 
   for(let time=new Date(first);time<end;time.setMinutes(time.getMinutes()+5)){
-    if(time.getHours()<10)continue;
-
+    if(time.getHours()<8)continue;
     const option=document.createElement("option");
     option.value=localDateTime(time);
     option.textContent=time.toLocaleTimeString("en-GB",{
       hour:"2-digit",minute:"2-digit"
     });
-
     select.appendChild(option);
   }
 
   if(!select.options.length){
     const option=document.createElement("option");
-    option.textContent="No pickup times available today";
+    option.textContent=tr().noPickup;
     option.value="";
     select.appendChild(option);
   }
 }
 
 function selectedPickup(){
-  if(pickupMode==="exact"){
-    return $("pickupTime").value;
-  }
-
-  const date=new Date(Date.now()+15*60000);
-  return localDateTime(date);
+  if(pickupMode==="exact")return $("pickupTime").value;
+  return localDateTime(new Date(Date.now()+15*60000));
 }
 
 function showMessage(text){
@@ -1053,10 +1450,19 @@ async function placeOrder(){
     return;
   }
 
-  const pickup=selectedPickup();
+  if(cartQuantity()>30){
+    showMessage(tr().maxOrder);
+    return;
+  }
 
+  if(rewardCartIndex!==null&&cart[rewardCartIndex]?.qty!==1){
+    showMessage(tr().rewardSingle);
+    return;
+  }
+
+  const pickup=selectedPickup();
   if(!pickup){
-    showMessage("No pickup time available.");
+    showMessage(tr().noPickup);
     return;
   }
 
@@ -1083,31 +1489,23 @@ async function placeOrder(){
     }
 
     const result=await apiPost("/api/order",payload);
-
-    if(!result.success){
-      throw new Error(result.error||tr().error);
-    }
+    if(!result.success)throw new Error(result.error||tr().error);
 
     cart=[];
     rewardCartIndex=null;
     rewardMode=false;
-
     saveCart();
     renderCart();
 
     showMessage(`${tr().success} #${result.order_id}`);
-
-    tg?.HapticFeedback?.notificationOccurred?.("success");
+    HAPTICS.success();
 
     await Promise.allSettled([
-      loadRewards(),
-      loadOrders(),
-      loadProfile()
+      loadRewards(),loadOrders(),loadProfile()
     ]);
-
   }catch(error){
     showMessage(error.message||tr().error);
-    tg?.HapticFeedback?.notificationOccurred?.("error");
+    HAPTICS.error();
   }finally{
     sendingOrder=false;
     renderCart();
@@ -1120,17 +1518,13 @@ async function loadRewards(){
     renderRewards();
     return;
   }
-
   try{
     const result=await apiPost("/api/rewards");
-
     rewards={
       stamps:Number(result.stamps||0),
       free_drinks:Number(result.free_drinks||0)
     };
-
     renderRewards();
-
   }catch(error){
     console.error("Rewards:",error);
   }
@@ -1138,18 +1532,14 @@ async function loadRewards(){
 
 function renderRewards(){
   const stamps=Math.max(0,Math.min(9,rewards.stamps||0));
-
-  $("stamps").innerHTML=Array.from({length:10},(_,i)=>`
+  $("stamps").innerHTML=Array.from({length:9},(_,i)=>`
     <div class="stamp ${i<stamps?"filled":""}">
       ${i<stamps?"★":"✦"}
     </div>
   `).join("");
 
-  $("rewardCount").textContent=
-    `${rewards.free_drinks} ${tr().free}`;
-
-  $("useRewardButton").style.display=
-    rewards.free_drinks>0?"block":"none";
+  $("rewardCount").textContent=`${rewards.free_drinks} ${tr().free}`;
+  $("useRewardButton").style.display=rewards.free_drinks>0?"block":"none";
 }
 
 function activateReward(){
@@ -1160,8 +1550,9 @@ function activateReward(){
 
   showView("menu");
 
-  if(cart.length){
-    rewardCartIndex=0;
+  const index=cart.findIndex(item=>item.qty===1);
+  if(index!==-1){
+    rewardCartIndex=index;
     rewardMode=false;
   }else{
     rewardMode=true;
@@ -1169,8 +1560,7 @@ function activateReward(){
   }
 
   renderCart();
-
-  if(cart.length){
+  if(rewardCartIndex!==null){
     $("cartPanel").scrollIntoView({behavior:"smooth"});
   }else{
     $("products").scrollIntoView({behavior:"smooth"});
@@ -1194,18 +1584,15 @@ async function loadOrders(){
 
     $("ordersList").innerHTML=orders.map(order=>{
       const items=Array.isArray(order.items)?order.items:[];
-
       return `
         <div class="order-card">
           <div class="order-top">
             <strong>ORDER #${escapeHTML(order.id||order.order_id||"")}</strong>
             <span class="status">${escapeHTML(order.status||"new")}</span>
           </div>
-
           <p>${items.map(item=>
             `${escapeHTML(item.qty||1)} × ${escapeHTML(item.name||item.id||"Drink")}`
           ).join("<br>")}</p>
-
           <div class="order-top">
             <small>${escapeHTML(order.created_at||"")}</small>
             <strong>${money(Number(order.total||0))}</strong>
@@ -1213,7 +1600,6 @@ async function loadOrders(){
         </div>
       `;
     }).join("");
-
   }catch(error){
     $("ordersList").textContent=error.message||tr().error;
   }
@@ -1224,14 +1610,11 @@ async function loadProfile(){
     $("profileName").textContent="TAKE AWAY MEMBER";
     return;
   }
-
   try{
     const profile=await apiPost("/api/profile");
-
     $("profileName").textContent=profile.name||"TAKE AWAY MEMBER";
     $("profileOrders").textContent=profile.orders||0;
     $("profileDrinks").textContent=profile.drinks||0;
-
   }catch(error){
     console.error("Profile:",error);
   }
@@ -1239,17 +1622,11 @@ async function loadProfile(){
 
 function openDirections(){
   if(tg?.initData){
-    apiPost("/api/analytics/directions",{
-      source:"miniapp"
-    }).catch(()=>{});
+    apiPost("/api/analytics/directions",{source:"miniapp"}).catch(()=>{});
   }
-
   try{
-    if(tg?.openLink){
-      tg.openLink(MAPS_URL);
-    }else{
-      window.open(MAPS_URL,"_blank","noopener,noreferrer");
-    }
+    if(tg?.openLink)tg.openLink(MAPS_URL);
+    else window.open(MAPS_URL,"_blank","noopener,noreferrer");
   }catch(e){
     window.location.href=MAPS_URL;
   }
@@ -1258,57 +1635,46 @@ function openDirections(){
 async function loadMenu(){
   try{
     const response=await fetch("/api/menu",{cache:"no-store"});
-
     if(!response.ok)throw new Error("Menu unavailable");
-
     const data=await response.json();
-
-    if(!Array.isArray(data)||!data.length){
-      throw new Error("Empty menu");
-    }
-
+    if(!Array.isArray(data)||!data.length)throw new Error("Empty menu");
     menu=data;
   }catch(error){
     console.error("Menu:",error);
     menu=FALLBACK_MENU;
   }
-
   renderProducts();
   renderCart();
 }
 
 function trackOpen(){
   if(!tg?.initData)return;
-
-  apiPost("/api/analytics/open",{
-    source:"miniapp"
-  }).catch(()=>{});
+  apiPost("/api/analytics/open",{source:"miniapp"}).catch(()=>{});
 }
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&$("productModal").classList.contains("show")){
+    closeModal();
+  }
+});
 
 document.addEventListener("DOMContentLoaded",async()=>{
   restoreCart();
 
   let savedLanguage="en";
-
   try{
     savedLanguage=localStorage.getItem("takeaway_language")||"en";
   }catch(e){}
 
   setLanguage(TEXT[savedLanguage]?savedLanguage:"en");
-
   populatePickupTimes();
-
   await loadMenu();
-
   renderRewards();
-
   trackOpen();
 
   if(tg?.initData){
     Promise.allSettled([
-      loadRewards(),
-      loadOrders(),
-      loadProfile()
+      loadRewards(),loadOrders(),loadProfile()
     ]);
   }
 });
