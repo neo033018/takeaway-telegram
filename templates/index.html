@@ -2703,7 +2703,7 @@ async function loadMenu(){
       throw new Error("Empty menu");
     }
 
-    menu=data;
+menu=data.filter(p=>p.id!=="pumpkinlatte");
 
   }catch(error){
     console.error("Menu:",error);
