@@ -168,6 +168,12 @@ MENU = [
         price=400,
         category="special",
         tag="WINTER SPECIAL"
+    ),
+    dict(
+        id="cookie",
+        name="Homemade Belgian Chocolate Chunk Cookie",
+        price=350,
+        category="food"
     )
 ]
 
@@ -660,7 +666,7 @@ def mark_paid_and_completed(order_id):
             paid = sum(
                 safe_int(item.get("qty"))
                 for item in details(row)
-                if not item.get("reward_free")
+                if not item.get("reward_free") and item.get("id") != "cookie"
             )
 
             add_loyalty_drinks(
@@ -720,7 +726,7 @@ def calculate_item(
 
     if not product:
         raise ValueError(
-            f"Unknown drink: {raw_id}"
+            f"Unknown item: {raw_id}"
         )
 
     qty = safe_int(
@@ -730,8 +736,11 @@ def calculate_item(
 
     if qty < 1 or qty > MAX_ITEM_QUANTITY:
         raise ValueError(
-            "Invalid drink quantity (1–10)."
+            "Invalid item quantity (1–10)."
         )
+
+    if reward_free and product.get("category") == "food":
+        raise ValueError("Free drink rewards do not apply to cookies.")
 
     if reward_free and qty != 1:
         raise ValueError(
@@ -875,7 +884,7 @@ def calculate_order_items(
         for item in items
     ) > MAX_ORDER_QUANTITY:
         raise ValueError(
-            "Maximum 30 drinks per order."
+            "Maximum 30 items per order."
         )
 
     total = sum(
@@ -1131,7 +1140,7 @@ def barista_text(
         f"🕒 Pickup: <b>{pretty_pickup(pickup)}</b>",
         "💳 Payment: <b>PAY AT PICKUP</b>",
         "",
-        "<b>DRINKS</b>"
+        "<b>ORDER ITEMS</b>"
     ]
 
     for item in items:
@@ -2030,7 +2039,7 @@ def admin_analytics():
     )
 
     body += table(
-        "Popular drinks",
+        "Popular items",
         ["Drink", "Quantity"],
         [
             (
@@ -2231,7 +2240,7 @@ def api_profile():
                 )[0]
 
                 if (
-                    pid in MENU_BY_ID
+                    (pid in MENU_BY_ID and MENU_BY_ID[pid].get("category") != "food")
                     or pid in RETIRED
                 ):
                     favorites[pid] = (
@@ -2266,7 +2275,7 @@ def api_profile():
                     item.get("qty")
                 )
                 for item in details(row)
-                if not item.get("reward_free")
+                if not item.get("reward_free") and item.get("id") != "cookie"
             )
             for row in completed
         )
